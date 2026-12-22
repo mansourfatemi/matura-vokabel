@@ -308,14 +308,14 @@ function openCategory(cat){curCat=cat;
   for(var j=start;j<end;j++){if(st.ok[pool[j].w])lDone++;}
   var lPct=Math.round(lDone/(end-start)*100);
   var cls=lPct>=100?"done":lPct>0?"prog":"";
-  var remain=(end-start)-lDone;var bkEmoji=lPct>=100?"\u{1f4d6}":lPct>0?"\u{1f4d5}":"\u{1f4d5}";h+='<div class="ll-item '+cls+'" onclick="openLesson('+i+')"><div class="ll-num">'+bkEmoji+'</div><div class="ll-info"><div class="ll-title">درس '+(i+1)+'</div><div class="ll-sub">'+(lPct>=100?"\u2705 تکمیل شده":remain+" مانده")+'</div></div><div class="ll-pct"><div class="ll-mini-fill" style="width:'+lPct+'%"></div><span>'+lPct+'%</span></div></div>';}
+  var remain=(end-start)-lDone;var bkEmoji=lPct>=100?"📖":lPct>0?"📕":"📕";h+='<div class="ll-item '+cls+'" onclick="openLesson('+i+')"><div class="ll-num">'+bkEmoji+'</div><div class="ll-info"><div class="ll-title">درس '+(i+1)+'</div><div class="ll-sub">'+(lPct>=100?"\u2705 تکمیل شده":remain+" مانده")+'</div></div><div class="ll-pct"><div class="ll-mini-fill" style="width:'+lPct+'%"></div><span>'+lPct+'%</span></div></div>';}
   document.getElementById("lessonList").innerHTML=h;document.getElementById("llBack").onclick=function(){showPage("homePage");};
   showPage("lessonListPage");}
 
 function showYTVideos(){
   var hdr=document.getElementById("llHdr");
   hdr.style.background="linear-gradient(135deg,#ec4899,#be185d)";
-  document.getElementById("llTitle").textContent="\u{1f3ac} لغات YouTube";
+  document.getElementById("llTitle").textContent="🎬 لغات YouTube";
   var allYT=DB.filter(function(w){return w.lv==="YT";});
   var done=allYT.filter(function(w){return st.ok[w.w];}).length;
   var pct=allYT.length?Math.round(done/allYT.length*100):0;
@@ -372,7 +372,7 @@ function openYTVideo(vid){
     for(var j=start;j<end;j++){if(st.ok[vWords[j].w])lDone++;}
     var lPct=Math.round(lDone/(end-start)*100);
     var cls=lPct>=100?"done":lPct>0?"prog":"";
-    var remain=(le-ls)-ld;var bkEmoji=lp>=100?"\u{1f4d6}":lp>0?"\u{1f4d5}":"\u{1f4d5}";h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\"><div class=\"ll-num\">"+bkEmoji+"</div><div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div><div class=\"ll-sub\">"+(lp>=100?"\u2705 \u062a\u06a9\u0645\u06cc\u0644 \u0634\u062f\u0647":remain+" \u0645\u0627\u0646\u062f\u0647")+"</div></div><div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lp+"%\"></div><span>"+lp+"%</span></div></div>";
+    var remain=(le-ls)-ld;var bkEmoji=lp>=100?"📖":lp>0?"📕":"📕";h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\"><div class=\"ll-num\">"+bkEmoji+"</div><div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div><div class=\"ll-sub\">"+(lp>=100?"\u2705 \u062a\u06a9\u0645\u06cc\u0644 \u0634\u062f\u0647":remain+" \u0645\u0627\u0646\u062f\u0647")+"</div></div><div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lp+"%\"></div><span>"+lp+"%</span></div></div>";
     h+="<div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lPct+"%\"></div><span>"+lPct+"%</span></div></div>";
   }
   var el=document.getElementById("lessonList");
@@ -411,10 +411,10 @@ function openYTLesson(vid,n){
     var w=pool[i],isL=!!st.ok[w.w];if(isL)lDone++;
     var gi=DB.indexOf(w);
     var ib=isL?"background:var(--green2);color:var(--green)":"background:var(--blue-light);color:var(--pri)";
-    h+="<div class=\"wl-item\" onclick=\"openWord("+gi+")\"><div class=\"wl-icon\" style=\""+ib+"\">"+(isL?"\u2705":"\u{1f4a1}")+"</div><div class=\"wl-info\"><div class=\"wl-word\">"+he(w.w)+"</div><div class=\"wl-trans\">"+he(w.da)+"</div></div><span class=\"wl-pos\" style=\"background:var(--blue-light);color:var(--pri)\">"+(w.pos||"")+"</span></div>";
+    h+="<div class=\"wl-item\" onclick=\"openWord("+gi+")\"><div class=\"wl-icon\" style=\""+ib+"\">"+(isL?"\u2705":"💡")+"</div><div class=\"wl-info\"><div class=\"wl-word\">"+he(w.w)+"</div><div class=\"wl-trans\">"+he(w.da)+"</div></div><span class=\"wl-pos\" style=\"background:var(--blue-light);color:var(--pri)\">"+(w.pos||"")+"</span></div>";
   }
   // Quiz button
-  h+="<div style=\"text-align:center;padding:20px 0 30px\"><button id=\"ytQuizBtn\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);color:#fff;border:none;border-radius:14px;padding:14px 32px;font-size:1.1em;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(236,72,153,0.3)\">\u{1f4dd} \u062a\u0633\u062a \u062f\u0631\u0633 "+(n+1)+"</button></div>";
+  h+="<div style=\"text-align:center;padding:20px 0 30px\"><button id=\"ytQuizBtn\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);color:#fff;border:none;border-radius:14px;padding:14px 32px;font-size:1.1em;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(236,72,153,0.3)\">📝 \u062a\u0633\u062a \u062f\u0631\u0633 "+(n+1)+"</button></div>";
   document.getElementById("wordList").innerHTML=h;
   document.getElementById("ytQuizBtn").onclick=function(){startYTQuiz(vid,n);};
   var pctL=Math.round(lDone/(end-start)*100);
