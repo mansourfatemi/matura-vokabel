@@ -1,4 +1,4 @@
-var CACHE="vokabel-v1";
+var CACHE="vokabel-v2";
 var URLS=["./","./index.html"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(URLS);}));
