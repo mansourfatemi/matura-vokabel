@@ -248,7 +248,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 </div>
 
 <div class="page" id="lessonListPage">
-  <div class="lp-hdr" id="llHdr"><button class="lp-back" id="llBack" onclick="showPage('homePage')">&#8592;</button><div class="lp-title" id="llTitle"></div><div class="lp-prog"><div class="lp-bar"><div class="lp-fill" id="llFill"></div></div><div class="lp-pct" id="llPct">0%</div></div></div>
+  <div class="lp-hdr" id="llHdr"><button class="lp-back" id="llBack">&#8592;</button><div class="lp-title" id="llTitle"></div><div class="lp-prog"><div class="lp-bar"><div class="lp-fill" id="llFill"></div></div><div class="lp-pct" id="llPct">0%</div></div></div>
   <div style="padding:12px 16px 4px;font-size:.85em;font-weight:700">&#128230; درس‌ها</div>
   <div class="lessons" id="lessonList"></div>
   <div class="bnav"><button class="bn" onclick="showPage('homePage')"><span class="bn-i">&#127968;</span>خانه</button></div>
@@ -391,6 +391,7 @@ function openYTVideo(vid){
     backBtn._origClick=backBtn.onclick;
     backBtn.onclick=function(){showYTVideos();};
   }
+  document.getElementById("llBack").onclick=function(){showYTVideos();};
   showPage("lessonListPage");
 }
 
