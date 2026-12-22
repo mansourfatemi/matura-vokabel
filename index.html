@@ -373,7 +373,7 @@ function openYTVideo(vid){
     for(var j=start;j<end;j++){if(st.ok[vWords[j].w])lDone++;}
     var lPct=Math.round(lDone/(end-start)*100);
     var cls=lPct>=100?"done":lPct>0?"prog":"";
-    var remain=(le-ls)-ld;var bkEmoji=lp>=100?"📖":lp>0?"📕":"📕";h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\"><div class=\"ll-num\">"+bkEmoji+"</div><div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div><div class=\"ll-sub\">"+(lp>=100?"\u2705 \u062a\u06a9\u0645\u06cc\u0644 \u0634\u062f\u0647":remain+" \u0645\u0627\u0646\u062f\u0647")+"</div></div><div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lp+"%\"></div><span>"+lp+"%</span></div></div>";
+    var remain=(end-start)-lDone;var bkEmoji=lPct>=100?"📖":lPct>0?"📕":"📕";h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\"><div class=\"ll-num\">"+bkEmoji+"</div><div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div><div class=\"ll-sub\">"+(lPct>=100?"\u2705 \u062a\u06a9\u0645\u06cc\u0644 \u0634\u062f\u0647":remain+" \u0645\u0627\u0646\u062f\u0647")+"</div></div><div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lPct+"%\"></div><span>"+lPct+"%</span></div></div>";
     h+="<div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lPct+"%\"></div><span>"+lPct+"%</span></div></div>";
   }
   var el=document.getElementById("lessonList");
