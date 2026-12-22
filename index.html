@@ -163,67 +163,67 @@ font-size:.9em;background:var(--bg);font-family:inherit;direction:ltr}
   <div class="home-header">
     <div class="hh-top">
       <div>
-        <div class="hh-greeting">\u{1f44b} \u0633\u0644\u0627\u0645</div>
-        <div class="hh-sub">\u062e\u0648\u0634\u062d\u0627\u0644\u0645 \u06a9\u0647 \u062f\u0648\u0628\u0627\u0631\u0647 \u0645\u06cc\u0628\u06cc\u0646\u0645\u062a!</div>
+        <div class="hh-greeting">👋 سلام</div>
+        <div class="hh-sub">خوشحالم که دوباره میبینمت!</div>
       </div>
     </div>
     <div class="hh-stats">
       <div class="hh-circle"><span id="hhPct">0%</span></div>
       <div class="hh-info">
         <div class="hh-info-num"><span id="hhDone">0</span> / <span id="hhTotal">780</span></div>
-        <div class="hh-info-label">\u06a9\u0644\u0645\u0647 \u062a\u0627 \u0627\u0644\u0627\u0646</div>
+        <div class="hh-info-label">کلمه تا الان</div>
       </div>
     </div>
-    <button class="hh-btn" onclick="continueLearning()">\u0634\u0631\u0648\u0639 \u06cc\u0627\u062f\u06af\u06cc\u0631\u06cc</button>
+    <button class="hh-btn" onclick="continueLearning()">شروع یادگیری</button>
   </div>
 
-  <div class="section-title">\u270d\ufe0f 780 \u0644\u063a\u062a \u0636\u0631\u0648\u0631\u06cc Matura</div>
+  <div class="section-title">✍️ 780 لغت ضروری Matura</div>
   <div class="lessons" id="lessonList"></div>
   
   <div class="search-box">
-    <input class="search-input" placeholder="\u{1f50d} \u062c\u0633\u062a\u062c\u0648 (EN / DE / \u062f\u0631\u06cc)..." oninput="doSearch(this.value)">
+    <input class="search-input" placeholder="🔍 جستجو (EN / DE / دری)..." oninput="doSearch(this.value)">
   </div>
   <div class="search-results" id="searchResults"></div>
 
   <div class="bottom-nav">
-    <button class="bn-item active" onclick="showPage('homePage')"><span class="bn-icon">\u{1f3e0}</span>\u062e\u0627\u0646\u0647</button>
-    <button class="bn-item" onclick="showBookmarks()"><span class="bn-icon">\u{1f516}</span>\u0630\u062e\u06cc\u0631\u0647</button>
-    <button class="bn-item" onclick="showStats()"><span class="bn-icon">\u{1f4ca}</span>\u0622\u0645\u0627\u0631</button>
-    <button class="bn-item" onclick="startQuiz()"><span class="bn-icon">\u{1f9e0}</span>\u0622\u0632\u0645\u0648\u0646</button>
+    <button class="bn-item active" onclick="showPage('homePage')"><span class="bn-icon">🏠</span>خانه</button>
+    <button class="bn-item" onclick="showBookmarks()"><span class="bn-icon">🔖</span>ذخیره</button>
+    <button class="bn-item" onclick="showStats()"><span class="bn-icon">📊</span>آمار</button>
+    <button class="bn-item" onclick="startQuiz()"><span class="bn-icon">🧠</span>آزمون</button>
   </div>
 </div>
 
 <!-- LESSON PAGE -->
 <div class="page" id="lessonPage">
   <div class="lesson-header">
-    <button class="lh-back" onclick="showPage('homePage')">\u2190</button>
-    <div class="lh-title" id="lhTitle">\u062f\u0631\u0633 \u06f1</div>
+    <button class="lh-back" onclick="showPage('homePage')">←</button>
+    <div class="lh-title" id="lhTitle">درس ۱</div>
     <div class="lh-progress">
       <div class="lh-bar"><div class="lh-fill" id="lhFill"></div></div>
       <div class="lh-pct" id="lhPct">0%</div>
     </div>
   </div>
-  <div style="padding:12px 16px 4px;font-size:.85em;font-weight:700;color:var(--text)">\u{1f4e6} \u06a9\u0644\u0645\u0627\u062a \u0627\u06cc\u0646 \u062f\u0631\u0633</div>
+  <div style="padding:12px 16px 4px;font-size:.85em;font-weight:700;color:var(--text)">📦 کلمات این درس</div>
   <div class="word-list" id="wordList"></div>
-  <button class="continue-btn" onclick="startLessonReview()">\u0627\u062f\u0627\u0645\u0647 \u0622\u0645\u0648\u0632\u0634 \u276f</button>
+  <button class="continue-btn" onclick="startLessonReview()">ادامه آموزش ❯</button>
 </div>
 
 <!-- WORD DETAIL PAGE -->
 <div class="page" id="detailPage">
   <div class="detail-page">
-    <div class="dp-back"><button onclick="backFromDetail()">\u2190</button><span style="font-size:.85em;color:var(--dim)" id="dpCounter"></span></div>
+    <div class="dp-back"><button onclick="backFromDetail()">←</button><span style="font-size:.85em;color:var(--dim)" id="dpCounter"></span></div>
     <div class="dp-word-section">
-      <div class="dp-label">\u0627\u0646\u06af\u0644\u06cc\u0633\u06cc</div>
+      <div class="dp-label">انگلیسی</div>
       <div class="dp-word" id="dpWord"></div>
       <div class="dp-pron" id="dpPron"></div>
       <div class="dp-speak-row">
-        <button class="dp-spk s1" onclick="spk(0.7)">\u{1f50a}</button>
-        <button class="dp-spk s2" onclick="spk(0.85)">\u{1f50a}</button>
-        <button class="dp-spk s3" onclick="spk(1.0)">\u{1f50a}</button>
+        <button class="dp-spk s1" onclick="spk(0.7)">🔊</button>
+        <button class="dp-spk s2" onclick="spk(0.85)">🔊</button>
+        <button class="dp-spk s3" onclick="spk(1.0)">🔊</button>
       </div>
     </div>
     <div class="dp-trans">
-      <div class="dp-tbox dp-tbox-dari"><div class="dp-tbox-label">\u062f\u0631\u06cc / \u0641\u0627\u0631\u0633\u06cc</div><div id="dpDari"></div></div>
+      <div class="dp-tbox dp-tbox-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="dpDari"></div></div>
       <div class="dp-tbox dp-tbox-de"><div class="dp-tbox-label">Deutsch</div><div id="dpDe"></div></div>
     </div>
     <div class="dp-def">
@@ -233,10 +233,10 @@ font-size:.9em;background:var(--bg);font-family:inherit;direction:ltr}
       </div>
     </div>
     <div class="dp-examples" id="dpExamples"></div>
-    <button class="dp-bookmark" id="dpBookmark" onclick="toggleBookmark()">\u{1f516}</button>
+    <button class="dp-bookmark" id="dpBookmark" onclick="toggleBookmark()">🔖</button>
     <div class="dp-nav">
-      <button class="dp-nav-btn dp-prev" onclick="navWord(-1)">\u2190 \u0642\u0628\u0644\u06cc</button>
-      <button class="dp-nav-btn dp-next" onclick="navWord(1)">\u0628\u0639\u062f\u06cc \u2192</button>
+      <button class="dp-nav-btn dp-prev" onclick="navWord(-1)">← قبلی</button>
+      <button class="dp-nav-btn dp-next" onclick="navWord(1)">بعدی →</button>
     </div>
   </div>
 </div>
@@ -244,7 +244,7 @@ font-size:.9em;background:var(--bg);font-family:inherit;direction:ltr}
 <!-- QUIZ PAGE -->
 <div class="page" id="quizPage">
   <div style="padding:16px">
-    <button style="background:none;border:none;font-size:1.3em;cursor:pointer;color:var(--text)" onclick="showPage('homePage')">\u2190</button>
+    <button style="background:none;border:none;font-size:1.3em;cursor:pointer;color:var(--text)" onclick="showPage('homePage')">←</button>
     <div id="quizContent" style="margin-top:12px"></div>
   </div>
 </div>
@@ -252,7 +252,7 @@ font-size:.9em;background:var(--bg);font-family:inherit;direction:ltr}
 <!-- STATS PAGE -->
 <div class="page" id="statsPage">
   <div style="padding:16px">
-    <button style="background:none;border:none;font-size:1.3em;cursor:pointer;color:var(--text)" onclick="showPage('homePage')">\u2190</button>
+    <button style="background:none;border:none;font-size:1.3em;cursor:pointer;color:var(--text)" onclick="showPage('homePage')">←</button>
     <div id="statsContent" style="margin-top:12px"></div>
   </div>
 </div>
@@ -306,14 +306,14 @@ function renderHome(){
     for(var j=start;j<end;j++){if(st.learned[DB[j].w])lDone++;}
     var lPct=Math.round(lDone/(end-start)*100);
     var cls=lPct>=100?"done":lPct>0?"active":"todo";
-    var icon=lPct>=100?"\u2705":lPct>0?"\u{1f4d6}":"\u{1f4d5}";
-    var badge=lPct>=100?"\u{1f451}":"";
+    var icon=lPct>=100?"✅":lPct>0?"📖":"📕";
+    var badge=lPct>=100?"👑":"";
     h+='<div class="lesson-card" onclick="openLesson('+i+')">';
     h+='<div class="lc-icon '+cls+'">'+icon+'</div>';
-    h+='<div class="lc-info"><div class="lc-title">\u062f\u0631\u0633 '+(i+1)+'</div>';
-    h+='<div class="lc-sub">'+(end-start-lDone)+' \u06a9\u0644\u0645\u0647 \u0645\u0627\u0646\u062f\u0647</div></div>';
+    h+='<div class="lc-info"><div class="lc-title">درس '+(i+1)+'</div>';
+    h+='<div class="lc-sub">'+(end-start-lDone)+' کلمه مانده</div></div>';
     h+='<div class="lc-badge">'+badge+'</div>';
-    h+='<div class="lc-arrow">\u276f</div></div>';
+    h+='<div class="lc-arrow">❯</div></div>';
   }
   document.getElementById("lessonList").innerHTML=h;
 }
@@ -323,12 +323,12 @@ var curLesson=0;
 function openLesson(n){
   curLesson=n;
   var start=n*PERLESSON,end=Math.min(start+PERLESSON,DB.length);
-  document.getElementById("lhTitle").textContent="\u062f\u0631\u0633 "+(n+1);
+  document.getElementById("lhTitle").textContent="درس "+(n+1);
   var lDone=0,h="";
   for(var i=start;i<end;i++){
     var w=DB[i],isL=!!st.learned[w.w];if(isL)lDone++;
     h+='<div class="wl-item" onclick="openWord('+i+')">';
-    h+='<div class="wl-icon '+(isL?"learned":"")+'">'+( isL?"\u2705":"\u{1f4a1}")+'</div>';
+    h+='<div class="wl-icon '+(isL?"learned":"")+'">'+( isL?"✅":"💡")+'</div>';
     h+='<div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div>';
     h+='<span class="wl-pos">'+(w.pos||"")+'</span></div>';
   }
@@ -356,10 +356,10 @@ function renderDetail(){
   var def=w.ss&&w.ss.length?w.ss[0].en:"";
   document.getElementById("dpDef").textContent=def;
   // Examples
-  var h="<div class=\"dp-ex-title\">\u{1f4dd} \u062c\u0645\u0644\u0647\u200c\u0647\u0627\u06cc\u06cc \u0628\u0627 \u0627\u06cc\u0646 \u06a9\u0644\u0645\u0647</div>";
+  var h="<div class=\"dp-ex-title\">📝 جمله‌هایی با این کلمه</div>";
   if(w.ss){w.ss.forEach(function(s,si){
     h+='<div class="dp-ex"><div class="dp-ex-en"><span class="dp-ex-num">'+(si+1)+'</span><span>'+he(s.en)+'</span>';
-    h+='<button class="dp-ex-spk" onclick="event.stopPropagation();spkText(\x27'+he(s.en).replace(/'/g,"\u2019")+'\x27)">\u{1f50a}</button></div>';
+    h+='<button class="dp-ex-spk" onclick="event.stopPropagation();spkText(\x27'+he(s.en).replace(/'/g,"’")+'\x27)">🔊</button></div>';
     h+='<div class="dp-ex-de">'+he(s.de)+'</div>';
     h+='<div class="dp-ex-da">'+he(s.da)+'</div></div>';
   });}
@@ -367,7 +367,7 @@ function renderDetail(){
   // Bookmark
   var bm=document.getElementById("dpBookmark");
   bm.className="dp-bookmark"+(st.bookmarks[w.w]?" saved":"");
-  bm.textContent=st.bookmarks[w.w]?"\u2705":"\u{1f516}";
+  bm.textContent=st.bookmarks[w.w]?"✅":"🔖";
   // Mark as learned
   if(!st.learned[w.w]){st.learned[w.w]=1;sv();}
 }
@@ -397,25 +397,25 @@ function doSearch(q){
   if(!q){el.innerHTML="";return;}
   var r=DB.filter(function(w){return w.w.toLowerCase().indexOf(q)>=0||w.de.toLowerCase().indexOf(q)>=0||w.da.indexOf(q)>=0;}).slice(0,20);
   var h="";r.forEach(function(w){var gi=DB.indexOf(w);
-    h+='<div class="wl-item" onclick="curLesson=Math.floor('+gi+'/PERLESSON);openWord('+gi+')"><div class="wl-icon">\u{1f50d}</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';
+    h+='<div class="wl-item" onclick="curLesson=Math.floor('+gi+'/PERLESSON);openWord('+gi+')"><div class="wl-icon">🔍</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';
   });
-  if(!r.length)h='<div style="text-align:center;padding:16px;color:var(--dim)">\u0646\u062a\u06cc\u062c\u0647\u200c\u0627\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f</div>';
+  if(!r.length)h='<div style="text-align:center;padding:16px;color:var(--dim)">نتیجه‌ای یافت نشد</div>';
   el.innerHTML=h;
 }
 
 // Bookmarks page
 function showBookmarks(){
   var bks=Object.keys(st.bookmarks);
-  var h='<div style="padding:16px"><button style="background:none;border:none;font-size:1.3em;cursor:pointer" onclick="showPage(\x27homePage\x27)">\u2190</button>';
-  h+='<h2 style="margin:12px 0">\u{1f516} \u0644\u063a\u0627\u062a \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f\u0647 ('+bks.length+')</h2></div>';
+  var h='<div style="padding:16px"><button style="background:none;border:none;font-size:1.3em;cursor:pointer" onclick="showPage(\x27homePage\x27)">←</button>';
+  h+='<h2 style="margin:12px 0">🔖 لغات ذخیره شده ('+bks.length+')</h2></div>';
   h+='<div class="word-list">';
   bks.forEach(function(bw){
     var idx=DB.findIndex(function(w){return w.w===bw;});
     if(idx>=0){var w=DB[idx];
-      h+='<div class="wl-item" onclick="curLesson=Math.floor('+idx+'/PERLESSON);openWord('+idx+')"><div class="wl-icon" style="background:#fef3c7;color:#f59e0b">\u{1f516}</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';
+      h+='<div class="wl-item" onclick="curLesson=Math.floor('+idx+'/PERLESSON);openWord('+idx+')"><div class="wl-icon" style="background:#fef3c7;color:#f59e0b">🔖</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';
     }
   });
-  if(!bks.length)h+='<div style="text-align:center;padding:24px;color:var(--dim)">\u0647\u0646\u0648\u0632 \u0644\u063a\u062a\u06cc \u0630\u062e\u06cc\u0631\u0647 \u0646\u0634\u062f\u0647</div>';
+  if(!bks.length)h+='<div style="text-align:center;padding:24px;color:var(--dim)">هنوز لغتی ذخیره نشده</div>';
   h+='</div>';
   document.getElementById("statsContent").innerHTML=h;
   showPage("statsPage");
@@ -425,15 +425,15 @@ function showBookmarks(){
 function showStats(){
   var total=DB.length,done=Object.keys(st.learned).length,bks=Object.keys(st.bookmarks).length;
   var pct=Math.round(done/total*100);
-  var h='<h2 style="text-align:center;margin-bottom:16px">\u{1f4ca} \u0622\u0645\u0627\u0631 \u06cc\u0627\u062f\u06af\u06cc\u0631\u06cc</h2>';
+  var h='<h2 style="text-align:center;margin-bottom:16px">📊 آمار یادگیری</h2>';
   h+='<div style="text-align:center;font-size:3em;font-weight:800;color:var(--pri)">'+pct+'%</div>';
-  h+='<div style="text-align:center;color:var(--dim);margin-bottom:20px">\u067e\u06cc\u0634\u0631\u0641\u062a \u06a9\u0644</div>';
+  h+='<div style="text-align:center;color:var(--dim);margin-bottom:20px">پیشرفت کل</div>';
   h+='<div style="display:flex;gap:10px;justify-content:center">';
-  h+='<div style="background:var(--blue-light);padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:var(--pri)">'+done+'</div><div style="font-size:.75em;color:var(--dim)">\u06cc\u0627\u062f \u06af\u0631\u0641\u062a\u0647</div></div>';
-  h+='<div style="background:var(--gold2);padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:var(--gold)">'+bks+'</div><div style="font-size:.75em;color:var(--dim)">\u0630\u062e\u06cc\u0631\u0647</div></div>';
-  h+='<div style="background:#fee2e2;padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:#dc2626">'+(total-done)+'</div><div style="font-size:.75em;color:var(--dim)">\u0645\u0627\u0646\u062f\u0647</div></div>';
+  h+='<div style="background:var(--blue-light);padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:var(--pri)">'+done+'</div><div style="font-size:.75em;color:var(--dim)">یاد گرفته</div></div>';
+  h+='<div style="background:var(--gold2);padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:var(--gold)">'+bks+'</div><div style="font-size:.75em;color:var(--dim)">ذخیره</div></div>';
+  h+='<div style="background:#fee2e2;padding:16px;border-radius:12px;text-align:center;min-width:80px"><div style="font-size:1.5em;font-weight:800;color:#dc2626">'+(total-done)+'</div><div style="font-size:.75em;color:var(--dim)">مانده</div></div>';
   h+='</div>';
-  h+='<button style="display:block;margin:20px auto;padding:12px 24px;border-radius:12px;border:none;background:#fee2e2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit" onclick="if(confirm(\x27\u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06cc?\x27)){localStorage.removeItem(\x27'+K+'\x27);location.reload();}">\u{1f504} \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06cc</button>';
+  h+='<button style="display:block;margin:20px auto;padding:12px 24px;border-radius:12px;border:none;background:#fee2e2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit" onclick="if(confirm(\x27بازنشانی?\x27)){localStorage.removeItem(\x27'+K+'\x27);location.reload();}">🔄 بازنشانی</button>';
   document.getElementById("statsContent").innerHTML=h;
   showPage("statsPage");
 }
@@ -447,9 +447,9 @@ function startQuiz(){
   var qi=0,sc=0;
   function showQ(){
     if(qi>=shuffled.length){
-      var h='<div style="text-align:center"><div style="font-size:2.5em;margin:16px">'+(sc>=8?"\u{1f31f}\u{1f31f}\u{1f31f}":sc>=5?"\u{1f44d}":"\u{1f4aa}")+'</div>';
+      var h='<div style="text-align:center"><div style="font-size:2.5em;margin:16px">'+(sc>=8?"🌟🌟🌟":sc>=5?"👍":"💪")+'</div>';
       h+='<div style="font-size:1.3em;font-weight:800;color:var(--pri)">'+sc+' / '+shuffled.length+'</div>';
-      h+='<button class="continue-btn" onclick="showPage(\x27homePage\x27);renderHome()">\u0628\u0627\u0632\u06af\u0634\u062a</button></div>';
+      h+='<button class="continue-btn" onclick="showPage(\x27homePage\x27);renderHome()">بازگشت</button></div>';
       document.getElementById("quizContent").innerHTML=h;return;
     }
     var w=shuffled[qi];
@@ -462,7 +462,7 @@ function startQuiz(){
     h+='<div style="font-size:.85em;color:var(--dim);font-style:italic;direction:ltr">'+he(w.p)+'</div></div>';
     h+='<div style="display:flex;flex-direction:column;gap:8px">';
     opts.forEach(function(o){
-      h+='<button style="padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--white);cursor:pointer;font-size:.95em;text-align:right;font-family:inherit;direction:rtl" onclick="quizAns(this,\x27'+he(w.da.split("/")[0].trim()).replace(/'/g,"\u2019")+'\x27)">'+he(o)+'</button>';
+      h+='<button style="padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--white);cursor:pointer;font-size:.95em;text-align:right;font-family:inherit;direction:rtl" onclick="quizAns(this,\x27'+he(w.da.split("/")[0].trim()).replace(/'/g,"’")+'\x27)">'+he(o)+'</button>';
     });
     h+='</div>';
     document.getElementById("quizContent").innerHTML=h;
