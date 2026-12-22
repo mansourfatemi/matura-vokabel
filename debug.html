@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body style="padding:20px;font-size:20px">
+<h2>Debug Test</h2>
+<button onclick="alert('click works!')" style="padding:20px;font-size:24px;background:pink;border:none;border-radius:12px;cursor:pointer">TEST CLICK</button>
+<hr>
+<div id="log" style="color:red;font-size:16px"></div>
+<script>
+var log=document.getElementById("log");
+function L(msg){log.innerHTML+=msg+"<br>";console.log(msg);}
+
+// Load the main app's script to check for errors
+L("Loading...");
+try {
+  var x=new XMLHttpRequest();
+  x.open("GET","index.html",false);
+  x.send();
+  var html=x.responseText;
+  
+  // Check if openYTVideo_go exists
+  L("HTML size: "+html.length);
+  L("Has openYTVideo_go: "+(html.indexOf("openYTVideo_go")>0));
+  L("Has YT_VIDEOS: "+(html.indexOf("var YT_VIDEOS")>0));
+  L("Has showYTVideos: "+(html.indexOf("showYTVideos")>0));
+  
+  // Extract script and try to eval
+  var m=html.match(/<script[^>]*>([\s\S]*?)<\/script>/);
+  if(m){
+    L("Script size: "+m[1].length);
+    try{
+      new Function(m[1]);
+      L("JS SYNTAX: OK");
+    }catch(e){
+      L("JS SYNTAX ERROR: "+e.message);
+    }
+  }
+} catch(e){
+  L("ERROR: "+e.message);
+}
+</script>
+</body>
+</html>
