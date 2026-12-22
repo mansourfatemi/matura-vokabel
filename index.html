@@ -330,7 +330,7 @@ function showYTVideos(){
     var vPct=vWords.length?Math.round(vDone/vWords.length*100):0;
     var vLessons=Math.ceil(vWords.length/PL);
     // Video card - clicking opens lessons for this video
-    h+="<div class=\"cat-full ytv-btn\" data-vid=\""+vid+"\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);cursor:pointer;margin-bottom:14px\">";
+    h+="<div class=\"cat-full\" onclick=\"openYTVideo('"+vid+"')\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);cursor:pointer;margin-bottom:14px\">";
     h+="<div class=\"cf-icon\">"+info.emoji+"</div>";
     h+="<div class=\"cf-info\"><div class=\"cf-title\">"+info.title+"</div>";
     h+="<div class=\"cf-sub\">"+vWords.length+" \u0644\u063a\u062a \u00b7 "+vLessons+" \u062f\u0631\u0633 \u00b7 "+vDone+" \u06cc\u0627\u062f \u06af\u0631\u0641\u062a\u0647</div>";
@@ -340,10 +340,7 @@ function showYTVideos(){
   h+="</div>";
   var el=document.getElementById("lessonList");
   el.innerHTML=h;
-  el.onclick=function(e){
-    var btn=e.target.closest(".ytv-btn");
-    if(btn) openYTVideo(btn.dataset.vid);
-  };
+  
   document.getElementById("llBack").onclick=function(){showYTVideos();};
   showPage("lessonListPage");
 }
