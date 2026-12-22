@@ -248,7 +248,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 </div>
 
 <div class="page" id="lessonListPage">
-  <div class="lp-hdr" id="llHdr"><button class="lp-back" onclick="showPage('homePage')">&#8592;</button><div class="lp-title" id="llTitle"></div><div class="lp-prog"><div class="lp-bar"><div class="lp-fill" id="llFill"></div></div><div class="lp-pct" id="llPct">0%</div></div></div>
+  <div class="lp-hdr" id="llHdr"><button class="lp-back" id="llBack" onclick="showPage('homePage')">&#8592;</button><div class="lp-title" id="llTitle"></div><div class="lp-prog"><div class="lp-bar"><div class="lp-fill" id="llFill"></div></div><div class="lp-pct" id="llPct">0%</div></div></div>
   <div style="padding:12px 16px 4px;font-size:.85em;font-weight:700">&#128230; درس‌ها</div>
   <div class="lessons" id="lessonList"></div>
   <div class="bnav"><button class="bn" onclick="showPage('homePage')"><span class="bn-i">&#127968;</span>خانه</button></div>
@@ -310,7 +310,8 @@ function openCategory(cat){curCat=cat;
   var lPct=Math.round(lDone/(end-start)*100);
   var cls=lPct>=100?"done":lPct>0?"prog":"";
   h+='<div class="ll-item '+cls+'" onclick="openLesson('+i+')"><div class="ll-num">'+(i+1)+'</div><div class="ll-info"><div class="ll-title">درس '+(i+1)+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div><div class="ll-pct"><div class="ll-mini-fill" style="width:'+lPct+'%"></div><span>'+lPct+'%</span></div></div>';}
-  document.getElementById("lessonList").innerHTML=h;showPage("lessonListPage");}
+  document.getElementById("lessonList").innerHTML=h;document.getElementById("llBack").onclick=function(){showPage("homePage");};
+  showPage("lessonListPage");}
 
 function showYTVideos(){
   var hdr=document.getElementById("llHdr");
@@ -344,6 +345,7 @@ function showYTVideos(){
     var btn=e.target.closest(".ytv-btn");
     if(btn) openYTVideo(btn.dataset.vid);
   };
+  document.getElementById("llBack").onclick=function(){showYTVideos();};
   showPage("lessonListPage");
 }
 
