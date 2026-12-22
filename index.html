@@ -278,7 +278,7 @@ function getPool(){return curCat==="youtube"?ytPool():matPool();}
 function renderHome(){var done=Object.keys(st.ok).length,total=DB.length,pct=Math.round(done/total*100);document.getElementById("pcCircle").textContent=pct+"%";document.getElementById("pcDone").textContent=done+" لغت یاد گرفته‌ای";document.getElementById("pcFill").style.width=pct+"%";var mp=matPool(),yp=ytPool();var md=mp.filter(function(w){return st.ok[w.w];}).length;var yd=yp.filter(function(w){return st.ok[w.w];}).length;document.getElementById("matSub").textContent=mp.length+" لغت · "+md+" یاد گرفته";document.getElementById("ytSub").textContent=yp.length+" لغت · "+yd+" یاد گرفته";document.getElementById("bmSub").textContent=Object.keys(st.bm).length+" لغت";}
 function openCategory(cat){curCat=cat;var pool=getPool(),nl=Math.ceil(pool.length/PL);var hdr=document.getElementById("llHdr");var title=cat==="youtube"?"🎬 لغات YouTube":"📚 لغات Matura";hdr.style.background=cat==="youtube"?"linear-gradient(135deg,#ec4899,#be185d)":"linear-gradient(135deg,#f97316,#ea580c)";document.getElementById("llTitle").textContent=title;var done=pool.filter(function(w){return st.ok[w.w];}).length;var pct=pool.length?Math.round(done/pool.length*100):0;document.getElementById("llFill").style.width=pct+"%";document.getElementById("llPct").textContent=pct+"%";var h="";for(var i=0;i<nl;i++){var start=i*PL,end=Math.min(start+PL,pool.length),lDone=0;for(var j=start;j<end;j++){if(st.ok[pool[j].w])lDone++;}var lPct=Math.round(lDone/(end-start)*100);var cls=lPct>=100?"done":lPct>0?"prog":"todo";var icon=lPct>=100?"✅":lPct>0?"📖":"📕";var bc=lPct>=100?"var(--green)":lPct>0?"var(--gold)":"var(--border)";h+='<div class="lc" onclick="openLesson('+i+')"><div class="lc-icon '+cls+'">'+icon+'</div><div class="lc-info"><div class="lc-title">درس '+(i+1)+'</div><div class="lc-sub">'+(end-start-lDone)+' مانده</div></div><div class="lc-barw"><div class="lc-barf" style="width:'+lPct+'%;background:'+bc+'"></div></div><div style="color:var(--light)">›</div></div>';}document.getElementById("lessonList").innerHTML=h;showPage("lessonListPage");}
 function backToList(){openCategory(curCat);}
-function openLesson(n){curLesson=n;var pool=getPool();var start=n*PL,end=Math.min(start+PL,pool.length);var hdr=document.getElementById("lpHdr");hdr.style.background=curCat==="youtube"?"linear-gradient(135deg,#ec4899,#be185d)":"linear-gradient(135deg,#f97316,#ea580c)";document.getElementById("lpTitle").textContent="درس "+(n+1);var lDone=0,h="";for(var i=start;i<end;i++){var w=pool[i],isL=!!st.ok[w.w];if(isL)lDone++;var gi=DB.indexOf(w);var ib=isL?"background:var(--green2);color:var(--green)":"background:var(--blue-light);color:var(--pri)";h+='<div class="wl-item" onclick="openWord('+gi+')"><div class="wl-icon" style="'+ib+'">'+(isL?"✅":"💡")+'</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div><span class="wl-pos" style="background:var(--blue-light);color:var(--pri)">'+(w.pos||"")+'</span></div>';}document.getElementById("wordList").innerHTML=h;var pct=Math.round(lDone/(end-start)*100);document.getElementById("lpFill").style.width=pct+"%";document.getElementById("lpPct").textContent=pct+"%";showPage("lessonPage");}
+function openLesson(n){curLesson=n;var pool=getPool();var start=n*PL,end=Math.min(start+PL,pool.length);var hdr=document.getElementById("lpHdr");hdr.style.background=curCat==="youtube"?"linear-gradient(135deg,#ec4899,#be185d)":"linear-gradient(135deg,#f97316,#ea580c)";document.getElementById("lpTitle").textContent="درس "+(n+1);var lDone=0,h="";for(var i=start;i<end;i++){var w=pool[i],isL=!!st.ok[w.w];if(isL)lDone++;var gi=DB.indexOf(w);var ib=isL?"background:var(--green2);color:var(--green)":"background:var(--blue-light);color:var(--pri)";h+='<div class="wl-item" onclick="openWord('+gi+')"><div class="wl-icon" style="'+ib+'">'+(isL?"✅":"💡")+'</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div><span class="wl-pos" style="background:var(--blue-light);color:var(--pri)">'+(w.pos||"")+'</span></div>';}h+='<div style="text-align:center;padding:20px 0 30px"><button onclick="startLessonQuiz('+n+')" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:14px;padding:14px 32px;font-size:1.1em;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(99,102,241,0.3)">📝 تست درس '+(n+1)+'</button></div>';document.getElementById("wordList").innerHTML=h;var pct=Math.round(lDone/(end-start)*100);document.getElementById("lpFill").style.width=pct+"%";document.getElementById("lpPct").textContent=pct+"%";showPage("lessonPage");}
 function startLessonReview(){var pool=getPool();var start=curLesson*PL;var gi=DB.indexOf(pool[start]);openWord(gi);}
 function openWord(idx){st._wi=idx;sv();renderDetail();showPage("detailPage");}
 function renderDetail(){
@@ -370,6 +370,126 @@ function wordSVG(word, emoji, pos) {
     shapes +
     '<text x="128" y="105" text-anchor="middle" font-size="72" dominant-baseline="central">'+emoji+'</text>' +
     '</svg>';
+}
+
+
+
+/* ===== LESSON QUIZ SYSTEM ===== */
+var lqLesson=-1,lqQuestions=[],lqIdx=0,lqScore=0;
+
+function startLessonQuiz(n){
+  lqLesson=n;lqIdx=0;lqScore=0;
+  var pool=getPool();
+  var start=n*PL,end=Math.min(start+PL,pool.length);
+  var lessonWords=pool.slice(start,end);
+  // Create quiz questions - all words in lesson, shuffled
+  lqQuestions=[];
+  for(var i=0;i<lessonWords.length;i++){
+    var w=lessonWords[i];
+    // Generate 4 options (1 correct + 3 wrong)
+    var correct=w.da.split("/")[0].trim();
+    var wrongs=[];
+    var allPool=getPool();
+    while(wrongs.length<3){
+      var rw=allPool[Math.floor(Math.random()*allPool.length)];
+      var rd=rw.da.split("/")[0].trim();
+      if(rd!==correct && wrongs.indexOf(rd)<0) wrongs.push(rd);
+    }
+    var opts=[correct].concat(wrongs);
+    // Shuffle options
+    for(var j=opts.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=opts[j];opts[j]=opts[k];opts[k]=tmp;}
+    lqQuestions.push({word:w.w,correct:correct,opts:opts,pos:w.pos||""});
+  }
+  // Shuffle questions
+  for(var j=lqQuestions.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var tmp=lqQuestions[j];lqQuestions[j]=lqQuestions[k];lqQuestions[k]=tmp;}
+  showLQ();
+}
+
+function showLQ(){
+  if(lqIdx>=lqQuestions.length){showLQResult();return;}
+  var q=lqQuestions[lqIdx];
+  var total=lqQuestions.length;
+  var pct=Math.round(lqIdx/total*100);
+  var h='<div style="max-width:500px;margin:0 auto;padding:16px">';
+  h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">';
+  h+='<button onclick="openLesson('+lqLesson+')" style="background:none;border:none;font-size:1.3em;cursor:pointer">←</button>';
+  h+='<div style="flex:1;text-align:center;font-weight:700;color:var(--pri)">تست درس '+(lqLesson+1)+'</div>';
+  h+='<div style="font-size:.85em;color:var(--dim)">'+(lqIdx+1)+'/'+total+'</div></div>';
+  // Progress bar
+  h+='<div style="background:#e5e7eb;border-radius:8px;height:6px;margin-bottom:20px;overflow:hidden">';
+  h+='<div style="background:linear-gradient(90deg,#6366f1,#8b5cf6);height:100%;width:'+pct+'%;border-radius:8px;transition:width .3s"></div></div>';
+  // Question card
+  h+='<div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.08);text-align:center;margin-bottom:16px">';
+  h+='<div style="font-size:.8em;color:var(--dim);margin-bottom:6px">معنی این کلمه چیست؟</div>';
+  h+='<div style="font-size:2em;font-weight:700;color:var(--text);margin-bottom:4px">'+he(q.word)+'</div>';
+  h+='<div style="font-size:.8em;color:var(--dim);background:var(--blue-light);display:inline-block;padding:2px 10px;border-radius:8px">'+q.pos+'</div>';
+  h+='</div>';
+  // Options
+  h+='<div id="lqOpts">';
+  for(var i=0;i<q.opts.length;i++){
+    h+='<button class="lq-opt" onclick="checkLQ(this,'+i+')" data-ans="'+(q.opts[i]===q.correct?1:0)+'" ';
+    h+='style="display:block;width:100%;text-align:right;padding:14px 18px;margin-bottom:10px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;font-size:1.05em;font-family:Vazirmatn,sans-serif;cursor:pointer;transition:all .2s">';
+    h+=he(q.opts[i])+'</button>';
+  }
+  h+='</div></div>';
+  
+  var el=document.getElementById("extraBox");
+  el.innerHTML=h;
+  showPage("extraPage");
+}
+
+function checkLQ(btn,idx){
+  var q=lqQuestions[lqIdx];
+  var btns=document.querySelectorAll(".lq-opt");
+  // Disable all buttons
+  btns.forEach(function(b){b.style.pointerEvents="none";});
+  
+  var isCorrect=q.opts[idx]===q.correct;
+  if(isCorrect){
+    lqScore++;
+    btn.style.background="#dcfce7";btn.style.borderColor="#22c55e";btn.style.color="#16a34a";
+    btn.innerHTML="✅ "+he(q.correct);
+  }else{
+    btn.style.background="#fee2e2";btn.style.borderColor="#ef4444";btn.style.color="#dc2626";
+    btn.innerHTML="❌ "+btn.textContent;
+    // Highlight correct answer
+    btns.forEach(function(b){
+      if(b.getAttribute("data-ans")==="1"){
+        b.style.background="#dcfce7";b.style.borderColor="#22c55e";b.style.color="#16a34a";
+        b.innerHTML="✅ "+b.textContent;
+      }
+    });
+  }
+  
+  // Auto-advance after 1.2s
+  setTimeout(function(){lqIdx++;showLQ();},1200);
+}
+
+function showLQResult(){
+  var total=lqQuestions.length;
+  var pct=Math.round(lqScore/total*100);
+  var emoji=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"👍":"💪";
+  var msg=pct>=90?"عالی! فوقالعاده!":pct>=70?"خیلی خوب!":pct>=50?"خوب بود، ادامه بده!":"تلاش بیشتری نیاز هست!";
+  var color=pct>=70?"#22c55e":"#f59e0b";
+  
+  var h='<div style="max-width:500px;margin:0 auto;padding:24px;text-align:center">';
+  h+='<div style="font-size:4em;margin-bottom:12px">'+emoji+'</div>';
+  h+='<div style="font-size:1.6em;font-weight:700;color:var(--text);margin-bottom:8px">نتیجه تست درس '+(lqLesson+1)+'</div>';
+  h+='<div style="font-size:1.1em;color:var(--dim);margin-bottom:20px;font-family:Vazirmatn,sans-serif">'+msg+'</div>';
+  // Score circle
+  h+='<div style="width:140px;height:140px;border-radius:50%;background:conic-gradient('+color+' '+pct+'%, #e5e7eb '+pct+'%);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">';
+  h+='<div style="width:110px;height:110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column">';
+  h+='<div style="font-size:2em;font-weight:800;color:'+color+'">'+pct+'%</div>';
+  h+='<div style="font-size:.8em;color:var(--dim)">'+lqScore+' از '+total+'</div>';
+  h+='</div></div>';
+  // Buttons
+  h+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">';
+  h+='<button onclick="startLessonQuiz('+lqLesson+')" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-size:1em;font-weight:700;cursor:pointer">🔄 دوباره</button>';
+  h+='<button onclick="openLesson('+lqLesson+')" style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-size:1em;font-weight:700;cursor:pointer">📚 بازگشت به درس</button>';
+  h+='</div></div>';
+  
+  document.getElementById("extraBox").innerHTML=h;
+  showPage("extraPage");
 }
 
 </script>
