@@ -245,7 +245,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="detailPage"><div class="dp">
   <div class="dp-back"><button onclick="backFromDetail()">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="dpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="dpW"></div><div class="dp-pron" id="dpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s1" onclick="spk(0.55,'us')">&#128034;</button><button class="dp-spk s2" onclick="spk(0.9,'us')">&#127482;&#127480;</button><button class="dp-spk s3" onclick="spk(0.9,'uk')">&#127468;&#127463;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s1" onclick="spkSlow()">&#128034;</button><button class="dp-spk s2" onclick="spkUS()">&#127482;&#127480;</button><button class="dp-spk s3" onclick="spkUK()">&#127468;&#127463;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="dpDa"></div></div>
@@ -264,7 +264,10 @@ var PL=12,K="mat504v4",st,curCat="matura",curLesson=0;
 function ld(){try{st=JSON.parse(localStorage.getItem(K))}catch(e){st=null}if(!st)st={ok:{},bm:{},_wi:0};}
 function sv(){localStorage.setItem(K,JSON.stringify(st));}
 function he(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
-function spk(rate,accent){var w=DB[st._wi];if(!w)return;if(!accent)accent="us";var lang=accent==="uk"?"en-GB":"en-US";if("speechSynthesis" in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w.w);u.lang=lang;u.rate=rate;u.pitch=1.0;var v=speechSynthesis.getVoices();var best=null;var natPref=["Google","Natural","Neural","Samantha","Daniel","Karen","Moira","Rishi","Microsoft","Zira","David","Fiona","Emily"];if(accent==="uk"){var ukV=v.filter(function(x){return x.lang==="en-GB"||x.lang==="en_GB";});if(ukV.length){best=ukV[0];for(var i=0;i<ukV.length;i++){for(var n=0;n<natPref.length;n++){if(ukV[i].name.indexOf(natPref[n])>=0){best=ukV[i];break;}}if(best!==ukV[0])break;}}}else{var usV=v.filter(function(x){return x.lang==="en-US"||x.lang==="en_US";});if(usV.length){best=usV[0];for(var i=0;i<usV.length;i++){for(var n=0;n<natPref.length;n++){if(usV[i].name.indexOf(natPref[n])>=0){best=usV[i];break;}}if(best!==usV[0])break;}}}if(!best){var allEn=v.filter(function(x){return x.lang&&x.lang.indexOf("en")===0;});if(allEn.length)best=allEn[0];}if(best)u.voice=best;speechSynthesis.speak(u);}else{try{var tl=accent==="uk"?"en-gb":"en";var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(w.w));a.playbackRate=rate;a.play();}catch(e){}}}
+function spkCore(word,rate,lang){if("speechSynthesis" in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(word);u.lang=lang;u.rate=rate;u.pitch=1.0;var v=speechSynthesis.getVoices();var best=null;var pref=["Google","Natural","Neural","Samantha","Daniel","Karen","Moira","Rishi","Microsoft","Zira","David","Fiona","Emily"];var flt=v.filter(function(x){return x.lang===lang||x.lang===lang.replace("-","_");});if(flt.length){best=flt[0];for(var i=0;i<flt.length;i++){for(var n=0;n<pref.length;n++){if(flt[i].name.indexOf(pref[n])>=0){best=flt[i];break;}}if(best!==flt[0])break;}}if(!best){var allEn=v.filter(function(x){return x.lang&&x.lang.indexOf("en")===0;});if(allEn.length)best=allEn[0];}if(best)u.voice=best;speechSynthesis.speak(u);}else{try{var tl=lang==="en-GB"?"en-gb":"en";var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(word));a.playbackRate=rate;a.play();}catch(e){}}}
+function spkSlow(){var w=DB[st._wi];if(w)spkCore(w.w,0.55,"en-US");}
+function spkUS(){var w=DB[st._wi];if(w)spkCore(w.w,0.9,"en-US");}
+function spkUK(){var w=DB[st._wi];if(w)spkCore(w.w,0.9,"en-GB");}
 function spkT(t){if("speechSynthesis" in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);}}
 if("speechSynthesis" in window){speechSynthesis.getVoices();if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};}
 document.addEventListener("click",function(){if("speechSynthesis" in window){var u=new SpeechSynthesisUtterance("");u.volume=0;try{speechSynthesis.speak(u);}catch(e){}}},{once:true});
@@ -292,7 +295,7 @@ function renderDetail(){
   h+='<div class="dp-ws"><div class="dp-en-label">انگلیسی</div>';
   h+='<div class="dp-word">'+he(w.w)+'</div>';
   h+='<div class="dp-pron">'+he(w.p)+'</div>';
-  h+='<div class="dp-spk-row"><button class="dp-spk s1" onclick="spk(0.55,'us')">🐢</button><button class="dp-spk s2" onclick="spk(0.9,'us')">🇺🇸</button><button class="dp-spk s3" onclick="spk(0.9,'uk')">🇬🇧</button></div></div>';
+  h+='<div class="dp-spk-row"><button class="dp-spk s1" onclick="spkSlow()">🐢</button><button class="dp-spk s2" onclick="spkUS()">🇺🇸</button><button class="dp-spk s3" onclick="spkUK()">🇬🇧</button></div></div>';
   h+='<div class="dp-fa-section"><div class="dp-fa-label">فارسی / دری</div><div class="dp-fa-text">'+he(w.da)+'</div></div>';
   h+='<div class="dp-de-section"><div class="dp-de-label">Deutsch</div><div class="dp-de-text">'+he(w.de)+'</div></div>';
   var def=w.ss&&w.ss.length?w.ss[0].en:"";
