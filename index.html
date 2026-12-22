@@ -186,6 +186,24 @@ cursor:pointer;font-family:inherit;transition:.15s}
 .dp-prev{background:#f1f5f9;color:var(--text)}
 .dp-next{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 3px 12px #3b82f644}
 
+
+/* Lesson List Items */
+.ll-item{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 16px 10px;background:#fff;border-radius:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.05);transition:transform .15s,box-shadow .15s}
+.ll-item:active{transform:scale(.98);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.ll-item.done{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac}
+.ll-item.prog{background:linear-gradient(135deg,#ede9fe,#e0e7ff);border:2px solid #c4b5fd}
+.ll-num{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1em;flex-shrink:0}
+.ll-item.done .ll-num{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.ll-item.prog .ll-num{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+.ll-info{flex:1;min-width:0}
+.ll-title{font-weight:700;font-size:.95em;color:var(--text)}
+.ll-sub{font-size:.78em;color:var(--dim);margin-top:2px}
+.ll-pct{position:relative;width:50px;text-align:center}
+.ll-pct span{font-size:.8em;font-weight:700;color:var(--dim)}
+.ll-mini-fill{position:absolute;bottom:-4px;left:0;height:4px;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:2px;transition:width .3s}
+.ll-item.done .ll-pct span{color:#16a34a}
+.ll-item.done .ll-mini-fill{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.ll-item.prog .ll-mini-fill{background:linear-gradient(90deg,#7c3aed,#6d28d9)}
 </style>
 </head>
 <body>
