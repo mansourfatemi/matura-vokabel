@@ -315,7 +315,7 @@ function openCategory(cat){curCat=cat;
 function showYTVideos(){
   var hdr=document.getElementById("llHdr");
   hdr.style.background="linear-gradient(135deg,#ec4899,#be185d)";
-  document.getElementById("llTitle").textContent="🎬 لغات YouTube";
+  document.getElementById("llTitle").textContent="\ud83c\udfac لغات YouTube";
   var allYT=DB.filter(function(w){return w.lv==="YT";});
   var done=allYT.filter(function(w){return st.ok[w.w];}).length;
   var pct=allYT.length?Math.round(done/allYT.length*100):0;
@@ -329,8 +329,7 @@ function showYTVideos(){
     var vDone=vWords.filter(function(w){return st.ok[w.w];}).length;
     var vPct=vWords.length?Math.round(vDone/vWords.length*100):0;
     var vLessons=Math.ceil(vWords.length/PL);
-    // Video card - clicking opens lessons for this video
-    h+="<div class=\"cat-full\" onclick=\"openYTVideo('"+vid+"')\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);cursor:pointer;margin-bottom:14px\">";
+    h+="<div class=\"cat-full\" id=\"ytv_"+vid+"\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);cursor:pointer;margin-bottom:14px\">";
     h+="<div class=\"cf-icon\">"+info.emoji+"</div>";
     h+="<div class=\"cf-info\"><div class=\"cf-title\">"+info.title+"</div>";
     h+="<div class=\"cf-sub\">"+vWords.length+" \u0644\u063a\u062a \u00b7 "+vLessons+" \u062f\u0631\u0633 \u00b7 "+vDone+" \u06cc\u0627\u062f \u06af\u0631\u0641\u062a\u0647</div>";
@@ -340,8 +339,12 @@ function showYTVideos(){
   h+="</div>";
   var el=document.getElementById("lessonList");
   el.innerHTML=h;
-  
-  document.getElementById("llBack").onclick=function(){showYTVideos();};
+  for(var v=0;v<vids.length;v++){
+    (function(vid){
+      document.getElementById("ytv_"+vid).addEventListener("click",function(){openYTVideo(vid);});
+    })(vids[v]);
+  }
+  document.getElementById("llBack").onclick=function(){showPage("homePage");};
   showPage("lessonListPage");
 }
 
