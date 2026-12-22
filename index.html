@@ -195,13 +195,13 @@ cursor:pointer;font-family:inherit;transition:.15s}
 .ll-item:active{transform:scale(.98)}
 .ll-item.done{background:#f0fdf4;border-color:#bbf7d0}
 .ll-item.prog{background:#faf5ff;border-color:#e9d5ff}
-.ll-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5em;flex-shrink:0}
+.ll-num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2em;flex-shrink:0}
 .ll-info{flex:1;min-width:0;text-align:right}
 .ll-title{font-weight:700;font-size:1em;color:var(--text)}
 .ll-sub{font-size:.8em;color:var(--dim);margin-top:3px}
-.ll-pct{width:55px;text-align:left;position:relative}
-.ll-pct span{font-size:.8em;font-weight:700;color:var(--dim)}
-.ll-mini-fill{height:4px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;margin-top:4px;transition:width .3s}
+.ll-pct{width:50px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ll-pct span{font-size:.75em;font-weight:700;color:var(--dim)}
+.ll-mini-fill{width:100%;height:4px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;transition:width .3s}
 .ll-item.done .ll-pct span{color:#16a34a}
 .ll-item.done .ll-mini-fill{background:linear-gradient(90deg,#22c55e,#16a34a)}
 .ll-item.prog .ll-pct span{color:#7c3aed}
@@ -251,7 +251,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 
 <div class="page" id="lessonListPage">
   <div class="lp-hdr" id="llHdr"><button class="lp-back" id="llBack">&#8592;</button><div class="lp-title" id="llTitle"></div><div class="lp-prog"><div class="lp-bar"><div class="lp-fill" id="llFill"></div></div><div class="lp-pct" id="llPct">0%</div></div></div>
-  <div style="padding:12px 16px 4px;font-size:.85em;font-weight:700">&#128230; درس‌ها</div>
+  
   <div class="lessons" id="lessonList"></div>
   <div class="bnav"><button class="bn" onclick="showPage('homePage')"><span class="bn-i">&#127968;</span>خانه</button></div>
 </div>
