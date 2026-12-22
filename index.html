@@ -315,13 +315,13 @@ function openCategory(cat){curCat=cat;
 function showYTVideos(){
   var hdr=document.getElementById("llHdr");
   hdr.style.background="linear-gradient(135deg,#ec4899,#be185d)";
-  document.getElementById("llTitle").textContent="\ud83c\udfac لغات YouTube";
+  document.getElementById("llTitle").textContent="\ud83c\udfac \u0644\u063a\u0627\u062a YouTube";
   var allYT=DB.filter(function(w){return w.lv==="YT";});
   var done=allYT.filter(function(w){return st.ok[w.w];}).length;
   var pct=allYT.length?Math.round(done/allYT.length*100):0;
   document.getElementById("llFill").style.width=pct+"%";
   document.getElementById("llPct").textContent=pct+"%";
-  var h="<div style=\"padding:0 16px\">";
+  var h="";
   var vids=Object.keys(YT_VIDEOS);
   for(var v=0;v<vids.length;v++){
     var vid=vids[v],info=YT_VIDEOS[vid];
@@ -329,24 +329,20 @@ function showYTVideos(){
     var vDone=vWords.filter(function(w){return st.ok[w.w];}).length;
     var vPct=vWords.length?Math.round(vDone/vWords.length*100):0;
     var vLessons=Math.ceil(vWords.length/PL);
-    h+="<div class=\"cat-full\" id=\"ytv_"+vid+"\" style=\"background:linear-gradient(135deg,#ec4899,#be185d);cursor:pointer;margin-bottom:14px\">";
-    h+="<div class=\"cf-icon\">"+info.emoji+"</div>";
-    h+="<div class=\"cf-info\"><div class=\"cf-title\">"+info.title+"</div>";
-    h+="<div class=\"cf-sub\">"+vWords.length+" \u0644\u063a\u062a \u00b7 "+vLessons+" \u062f\u0631\u0633 \u00b7 "+vDone+" \u06cc\u0627\u062f \u06af\u0631\u0641\u062a\u0647</div>";
-    h+="<div class=\"cf-btn\" style=\"color:#be185d\">"+vPct+"% \u2022 \u0628\u0627\u0632 \u06a9\u0646</div>";
-    h+="</div></div>";
+    h+="<div style=\"padding:0 16px\">";
+    h+="<div style=\"background:linear-gradient(135deg,#ec4899,#be185d);border-radius:18px;padding:20px;cursor:pointer;display:flex;align-items:center;gap:16px;margin-bottom:14px;color:#fff\" onclick=\"openYTVideo_go()\">";
+    h+="<div style=\"font-size:2.8em\">"+info.emoji+"</div>";
+    h+="<div style=\"flex:1\"><div style=\"font-size:1.1em;font-weight:800\">"+info.title+"</div>";
+    h+="<div style=\"font-size:.75em;color:#ffffffcc;margin-top:4px\">"+vWords.length+" \u0644\u063a\u062a \u00b7 "+vLessons+" \u062f\u0631\u0633 \u00b7 "+vDone+" \u06cc\u0627\u062f \u06af\u0631\u0641\u062a\u0647</div>";
+    h+="<div style=\"display:inline-block;margin-top:10px;padding:8px 20px;border-radius:12px;background:#fff;font-size:.82em;font-weight:700;color:#be185d\">"+vPct+"% \u2022 \u0628\u0627\u0632 \u06a9\u0646</div>";
+    h+="</div></div></div>";
   }
-  h+="</div>";
-  var el=document.getElementById("lessonList");
-  el.innerHTML=h;
-  for(var v=0;v<vids.length;v++){
-    (function(vid){
-      document.getElementById("ytv_"+vid).addEventListener("click",function(){openYTVideo(vid);});
-    })(vids[v]);
-  }
+  document.getElementById("lessonList").innerHTML=h;
   document.getElementById("llBack").onclick=function(){showPage("homePage");};
   showPage("lessonListPage");
 }
+var _ytCurrentVid="peppa1";
+function openYTVideo_go(){openYTVideo(_ytCurrentVid);}
 
 function openYTVideo(vid){
   var info=YT_VIDEOS[vid];

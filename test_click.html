@@ -1,0 +1,15 @@
+﻿<!DOCTYPE html>
+<html>
+<body>
+<h2>Click Test</h2>
+<div id="box" style="background:pink;padding:40px;cursor:pointer;border-radius:16px;font-size:2em">
+  CLICK ME
+</div>
+<div id="result" style="margin-top:20px;font-size:1.5em;color:red"></div>
+<script>
+document.getElementById("box").addEventListener("click", function(){
+  document.getElementById("result").textContent = "CLICKED! " + new Date().toLocaleTimeString();
+});
+</script>
+</body>
+</html>
