@@ -188,22 +188,21 @@ cursor:pointer;font-family:inherit;transition:.15s}
 
 
 /* Lesson List Items */
-.ll-item{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 16px 10px;background:#fff;border-radius:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.05);transition:transform .15s,box-shadow .15s}
-.ll-item:active{transform:scale(.98);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
-.ll-item.done{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac}
-.ll-item.prog{background:linear-gradient(135deg,#ede9fe,#e0e7ff);border:2px solid #c4b5fd}
-.ll-num{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1em;flex-shrink:0}
-.ll-item.done .ll-num{background:linear-gradient(135deg,#22c55e,#16a34a)}
-.ll-item.prog .ll-num{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
-.ll-info{flex:1;min-width:0}
-.ll-title{font-weight:700;font-size:.95em;color:var(--text)}
-.ll-sub{font-size:.78em;color:var(--dim);margin-top:2px}
-.ll-pct{position:relative;width:50px;text-align:center}
+.ll-item{display:flex;align-items:center;gap:14px;padding:16px;margin:0 16px 8px;background:#fff;border-radius:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.04);transition:transform .15s;border:1px solid #f0f0f0}
+.ll-item:active{transform:scale(.98)}
+.ll-item.done{background:#f0fdf4;border-color:#bbf7d0}
+.ll-item.prog{background:#faf5ff;border-color:#e9d5ff}
+.ll-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5em;flex-shrink:0}
+.ll-info{flex:1;min-width:0;text-align:right}
+.ll-title{font-weight:700;font-size:1em;color:var(--text)}
+.ll-sub{font-size:.8em;color:var(--dim);margin-top:3px}
+.ll-pct{width:55px;text-align:left;position:relative}
 .ll-pct span{font-size:.8em;font-weight:700;color:var(--dim)}
-.ll-mini-fill{position:absolute;bottom:-4px;left:0;height:4px;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:2px;transition:width .3s}
+.ll-mini-fill{height:4px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;margin-top:4px;transition:width .3s}
 .ll-item.done .ll-pct span{color:#16a34a}
 .ll-item.done .ll-mini-fill{background:linear-gradient(90deg,#22c55e,#16a34a)}
-.ll-item.prog .ll-mini-fill{background:linear-gradient(90deg,#7c3aed,#6d28d9)}
+.ll-item.prog .ll-pct span{color:#7c3aed}
+.ll-item.prog .ll-mini-fill{background:linear-gradient(90deg,#8b5cf6,#7c3aed)}
 </style>
 </head>
 <body>
@@ -309,7 +308,7 @@ function openCategory(cat){curCat=cat;
   for(var j=start;j<end;j++){if(st.ok[pool[j].w])lDone++;}
   var lPct=Math.round(lDone/(end-start)*100);
   var cls=lPct>=100?"done":lPct>0?"prog":"";
-  h+='<div class="ll-item '+cls+'" onclick="openLesson('+i+')"><div class="ll-num">'+(i+1)+'</div><div class="ll-info"><div class="ll-title">درس '+(i+1)+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div><div class="ll-pct"><div class="ll-mini-fill" style="width:'+lPct+'%"></div><span>'+lPct+'%</span></div></div>';}
+  var remain=(end-start)-lDone;var bkEmoji=lPct>=100?"\u{1f4d6}":lPct>0?"\u{1f4d5}":"\u{1f4d5}";h+='<div class="ll-item '+cls+'" onclick="openLesson('+i+')"><div class="ll-num">'+bkEmoji+'</div><div class="ll-info"><div class="ll-title">درس '+(i+1)+'</div><div class="ll-sub">'+(lPct>=100?"\u2705 تکمیل شده":remain+" مانده")+'</div></div><div class="ll-pct"><div class="ll-mini-fill" style="width:'+lPct+'%"></div><span>'+lPct+'%</span></div></div>';}
   document.getElementById("lessonList").innerHTML=h;document.getElementById("llBack").onclick=function(){showPage("homePage");};
   showPage("lessonListPage");}
 
@@ -373,10 +372,7 @@ function openYTVideo(vid){
     for(var j=start;j<end;j++){if(st.ok[vWords[j].w])lDone++;}
     var lPct=Math.round(lDone/(end-start)*100);
     var cls=lPct>=100?"done":lPct>0?"prog":"";
-    h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\">";
-    h+="<div class=\"ll-num\">"+(i+1)+"</div>";
-    h+="<div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div>";
-    h+="<div class=\"ll-sub\">"+(end-start)+" \u0644\u063a\u062a</div></div>";
+    var remain=(le-ls)-ld;var bkEmoji=lp>=100?"\u{1f4d6}":lp>0?"\u{1f4d5}":"\u{1f4d5}";h+="<div class=\"ll-item "+cls+" ytl-btn\" data-vid=\""+vid+"\" data-ln=\""+i+"\"><div class=\"ll-num\">"+bkEmoji+"</div><div class=\"ll-info\"><div class=\"ll-title\">\u062f\u0631\u0633 "+(i+1)+"</div><div class=\"ll-sub\">"+(lp>=100?"\u2705 \u062a\u06a9\u0645\u06cc\u0644 \u0634\u062f\u0647":remain+" \u0645\u0627\u0646\u062f\u0647")+"</div></div><div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lp+"%\"></div><span>"+lp+"%</span></div></div>";
     h+="<div class=\"ll-pct\"><div class=\"ll-mini-fill\" style=\"width:"+lPct+"%\"></div><span>"+lPct+"%</span></div></div>";
   }
   var el=document.getElementById("lessonList");
