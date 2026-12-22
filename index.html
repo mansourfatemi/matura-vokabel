@@ -35,7 +35,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .face{position:absolute;width:100%;backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid var(--border2)}
 .face-f{background:linear-gradient(160deg,#1a1a2e,#16213e,#0f3460)}
-.face-b{transform:rotateY(180deg);background:var(--card);display:flex;flex-direction:column;padding:12px 14px 80px;overflow-y:auto;-webkit-overflow-scrolling:touch;position:absolute;top:0;left:0;right:0;max-height:60vh;border-radius:14px;border:1px solid var(--border2)}
+.face-b{transform:rotateY(180deg);background:var(--card);display:flex;flex-direction:column;padding:12px 14px 90px;overflow-y:auto;-webkit-overflow-scrolling:touch;position:absolute;top:0;left:0;right:0;max-height:60vh;border-radius:14px;border:1px solid var(--border2)}
 .f-top{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff0a}
 .f-top-l{font-size:.68em;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .f-lv{padding:2px 8px;border-radius:6px;font-size:.75em;font-weight:700}
@@ -167,22 +167,24 @@ var K="matura_v7",st,ci=0,cp=[];
 function ld(){try{st=JSON.parse(localStorage.getItem(K))}catch(e){st=null}if(!st)st={day:1,bx:{},td:"",tn:0,tb:"all"};var d=new Date().toISOString().slice(0,10);if(st.td!==d){st.td=d;st.tn=0;}}
 function sv(){localStorage.setItem(K,JSON.stringify(st));}
 function sp(t){
-  if(!("speechSynthesis" in window)){
-    // Fallback: use Google Translate TTS as audio
-    var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(t));
-    a.play().catch(function(){});
-    return;
+  // Try Web Speech API first
+  if("speechSynthesis" in window){
+    try{
+      speechSynthesis.cancel();
+      var voices=speechSynthesis.getVoices();
+      var u=new SpeechSynthesisUtterance(t);
+      u.lang="en-US";u.rate=0.82;
+      var ev=voices.filter(function(v){return v.lang.indexOf("en")===0;});
+      if(ev.length)u.voice=ev[0];
+      speechSynthesis.speak(u);
+      return;
+    }catch(e){}
   }
-  speechSynthesis.cancel();
-  var voices=speechSynthesis.getVoices();
-  var u=new SpeechSynthesisUtterance(t);
-  u.lang="en-US";u.rate=0.82;
-  var ev=voices.filter(function(v){return v.lang.indexOf("en")===0;});
-  if(ev.length)u.voice=ev[0];
-  try{speechSynthesis.speak(u);}catch(e){
+  // Fallback: Google Translate TTS
+  try{
     var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q="+encodeURIComponent(t));
-    a.play().catch(function(){});
-  }
+    a.play();
+  }catch(e){}
 }
 // Pre-load voices on mobile
 if("speechSynthesis" in window){
