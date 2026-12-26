@@ -1004,7 +1004,7 @@ function openFocus2Unit(ui){
     var start=i*F2_CHUNK, end=Math.min(start+F2_CHUNK,u.words.length);
     h+='<div class="ll-item" onclick="openFocus2Folder('+ui+','+start+')"><div class="ll-num">\ud83d\udcc1</div><div class="ll-info"><div class="ll-title">لغات '+(start+1)+'\u2013'+end+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div></div>';
   }
-  h = '<div class="ll-item" onclick="pmOpen(FOCUS2_UNITS,\'+ui+\',\'focus2FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
+  h = '<div class="ll-item" onclick="pmOpen(FOCUS2_UNITS,'+ui+',\'focus2FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
   document.getElementById("f2FolderList").innerHTML=h;
   showPage("focus2FolderListPage");
 }
@@ -1126,7 +1126,7 @@ function openFocus1Unit(ui){
     var start=i*F1_CHUNK, end=Math.min(start+F1_CHUNK,u.words.length);
     h+='<div class="ll-item" onclick="openFocus1Folder('+ui+','+start+')"><div class="ll-num">\ud83d\udcc1</div><div class="ll-info"><div class="ll-title">لغات '+(start+1)+'\u2013'+end+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div></div>';
   }
-  h = '<div class="ll-item" onclick="pmOpen(FOCUS1_UNITS,\'+ui+\',\'focus1FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
+  h = '<div class="ll-item" onclick="pmOpen(FOCUS1_UNITS,'+ui+',\'focus1FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
   document.getElementById("f1FolderList").innerHTML=h;
   showPage("focus1FolderListPage");
 }
@@ -1248,7 +1248,7 @@ function openFocus3Unit(ui){
     var start=i*F3_CHUNK, end=Math.min(start+F3_CHUNK,u.words.length);
     h+='<div class="ll-item" onclick="openFocus3Folder('+ui+','+start+')"><div class="ll-num">\ud83d\udcc1</div><div class="ll-info"><div class="ll-title">لغات '+(start+1)+'\u2013'+end+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div></div>';
   }
-  h = '<div class="ll-item" onclick="pmOpen(FOCUS3_UNITS,\'+ui+\',\'focus3FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
+  h = '<div class="ll-item" onclick="pmOpen(FOCUS3_UNITS,'+ui+',\'focus3FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
   document.getElementById("f3FolderList").innerHTML=h;
   showPage("focus3FolderListPage");
 }
@@ -1370,7 +1370,7 @@ function openFocus4Unit(ui){
     var start=i*F4_CHUNK, end=Math.min(start+F4_CHUNK,u.words.length);
     h+='<div class="ll-item" onclick="openFocus4Folder('+ui+','+start+')"><div class="ll-num">\ud83d\udcc1</div><div class="ll-info"><div class="ll-title">لغات '+(start+1)+'\u2013'+end+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div></div>';
   }
-  h = '<div class="ll-item" onclick="pmOpen(FOCUS4_UNITS,\'+ui+\',\'focus4FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
+  h = '<div class="ll-item" onclick="pmOpen(FOCUS4_UNITS,'+ui+',\'focus4FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
   document.getElementById("f4FolderList").innerHTML=h;
   showPage("focus4FolderListPage");
 }
@@ -1492,7 +1492,7 @@ function openFocus5Unit(ui){
     var start=i*F5_CHUNK, end=Math.min(start+F5_CHUNK,u.words.length);
     h+='<div class="ll-item" onclick="openFocus5Folder('+ui+','+start+')"><div class="ll-num">\ud83d\udcc1</div><div class="ll-info"><div class="ll-title">لغات '+(start+1)+'\u2013'+end+'</div><div class="ll-sub">'+(end-start)+' لغت</div></div></div>';
   }
-  h = '<div class="ll-item" onclick="pmOpen(FOCUS5_UNITS,\'+ui+\',\'focus5FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
+  h = '<div class="ll-item" onclick="pmOpen(FOCUS5_UNITS,'+ui+',\'focus5FolderListPage\')" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="ll-num">🎯</div><div class="ll-info"><div class="ll-title">حالت تمرین (فلش کارت)</div><div class="ll-sub">تصادفی \u00b7 کل یونیت</div></div></div>' + h;
   document.getElementById("f5FolderList").innerHTML=h;
   showPage("focus5FolderListPage");
 }
