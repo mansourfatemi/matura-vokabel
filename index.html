@@ -511,8 +511,9 @@ cursor:pointer;font-family:inherit;transition:.15s}
   </div>
   <div style="padding:18px 16px 8px">
     <div id="pmCard" onclick="pmReveal()" style="cursor:pointer;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:2px solid #10b981;border-radius:18px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px">
-      <div id="pmHiddenHint" style="font-size:.85em;color:#065f46">به تلفظ گوش کن و معنی را حدس بزن 🎧</div>
-      <button onclick="event.stopPropagation();pmSpeak()" style="background:#059669;color:#fff;border:none;border-radius:50%;width:64px;height:64px;font-size:1.6em;cursor:pointer">🔊</button>
+      <div id="pmHiddenHint" style="font-size:.85em;color:#065f46">تلفظ را بخوان و معنی را حدس بزن</div>
+      <div id="pmPronFront" style="font-size:1.6em;font-weight:800;color:#065f46;direction:ltr;letter-spacing:.5px"></div>
+      <button onclick="event.stopPropagation();pmSpeak()" style="background:#059669;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:1.2em;cursor:pointer">🔊</button>
       <div id="pmAnswerBox" style="display:none;width:100%">
         <div id="pmWord" style="font-size:1.5em;font-weight:800;color:#065f46;direction:ltr"></div>
         <div id="pmPron" style="font-size:.95em;color:#047857;direction:ltr;margin-bottom:10px"></div>
@@ -1612,6 +1613,8 @@ function pmRender(){
   document.getElementById("pmHiddenHint").style.display="block";
   document.getElementById("pmTapHint").style.display="block";
   var w=pmWords[pmIdx];
+  document.getElementById("pmPronFront").style.display="block";
+  document.getElementById("pmPronFront").textContent=w.p||w.w;
   document.getElementById("pmWord").textContent=w.w;
   document.getElementById("pmPron").textContent=w.p||"";
   document.getElementById("pmDe").textContent=w.de;
@@ -1629,6 +1632,7 @@ function pmRender(){
 function pmReveal(){
   document.getElementById("pmAnswerBox").style.display="block";
   document.getElementById("pmHiddenHint").style.display="none";
+  document.getElementById("pmPronFront").style.display="none";
   document.getElementById("pmTapHint").style.display="none";
 }
 
