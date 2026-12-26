@@ -1040,7 +1040,7 @@ function f2RenderDetail(){
   if(w.ss&&w.ss.length){
     exh='<div class="dp-ex-header">\ud83d\udcd6 جمله از متن کتاب</div>';
     w.ss.forEach(function(s,i){
-      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
+      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
     });
   }
   document.getElementById("f2DpExs").innerHTML=exh;
@@ -1162,7 +1162,7 @@ function f1RenderDetail(){
   if(w.ss&&w.ss.length){
     exh='<div class="dp-ex-header">\ud83d\udcd6 جمله از متن کتاب</div>';
     w.ss.forEach(function(s,i){
-      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
+      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
     });
   }
   document.getElementById("f1DpExs").innerHTML=exh;
@@ -1284,7 +1284,7 @@ function f3RenderDetail(){
   if(w.ss&&w.ss.length){
     exh='<div class="dp-ex-header">\ud83d\udcd6 جمله از متن کتاب</div>';
     w.ss.forEach(function(s,i){
-      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
+      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
     });
   }
   document.getElementById("f3DpExs").innerHTML=exh;
@@ -1406,7 +1406,7 @@ function f4RenderDetail(){
   if(w.ss&&w.ss.length){
     exh='<div class="dp-ex-header">\ud83d\udcd6 جمله از متن کتاب</div>';
     w.ss.forEach(function(s,i){
-      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
+      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
     });
   }
   document.getElementById("f4DpExs").innerHTML=exh;
@@ -1528,7 +1528,7 @@ function f5RenderDetail(){
   if(w.ss&&w.ss.length){
     exh='<div class="dp-ex-header">\ud83d\udcd6 جمله از متن کتاب</div>';
     w.ss.forEach(function(s,i){
-      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
+      exh+='<div class="dp-ex-card"><div class="dp-ex-en"><div class="dp-ex-num">'+(i+1)+'</div><div style="flex:1">'+he(s.en)+'</div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div><div class="dp-ex-de">'+he(s.de)+'</div><div class="dp-ex-da">'+he(s.da)+'</div></div>';
     });
   }
   document.getElementById("f5DpExs").innerHTML=exh;
@@ -1619,7 +1619,7 @@ function pmRender(){
   var exh="";
   if(w.ss&&w.ss.length){
     w.ss.forEach(function(s){
-      exh+='<div style="margin-bottom:6px;display:flex;align-items:flex-start;gap:6px"><div style="flex:1;direction:ltr;text-align:left">'+he(s.en)+'<div style="color:#666">'+he(s.da)+'</div></div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en)+')">&#128266;</button></div>';
+      exh+='<div style="margin-bottom:6px;display:flex;align-items:flex-start;gap:6px"><div style="flex:1;direction:ltr;text-align:left">'+he(s.en)+'<div style="color:#666">'+he(s.da)+'</div></div><button class="dp-ex-spk" onclick="speakSentence('+JSON.stringify(s.en).replace(/"/g,'&quot;')+')">&#128266;</button></div>';
     });
   }
   document.getElementById("pmExs").innerHTML=exh;
