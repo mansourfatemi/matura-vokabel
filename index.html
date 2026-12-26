@@ -222,7 +222,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 </div>
 
 <div class="page active" id="homePage">
-  <div class="home-hdr"><h1>Vokabeltrainer</h1><div class="badge" id="totalBadge">780 لغت</div></div>
+  <div class="home-hdr"><h1>Vokabeltrainer</h1><div class="badge" id="totalBadge">1792 لغت</div></div>
   <div class="prog-card">
     <div class="pc-row">
       <div class="pc-circle" id="pcCircle">0%</div>
@@ -231,10 +231,6 @@ cursor:pointer;font-family:inherit;transition:.15s}
     <div class="pc-bar"><div class="pc-fill" id="pcFill"></div></div>
   </div>
   <div class="section">
-    <div class="cat-full" style="background:linear-gradient(135deg,#f97316,#ea580c)" onclick="openCategory('matura')">
-      <div class="cf-icon">📚</div>
-      <div class="cf-info"><div class="cf-title">لغات Matura</div><div class="cf-sub" id="matSub">700 لغت · 59 درس</div><div class="cf-btn" style="color:#ea580c">شروع کن</div></div>
-    </div>
     <div class="cat-full" style="background:linear-gradient(135deg,#0ea5e9,#0c4a6e)" onclick="openFocus5Home()">
       <div class="cf-icon">📘</div>
       <div class="cf-info"><div class="cf-title">کتاب فوکس ۵ (Focus 5)</div><div class="cf-sub" id="f5Sub">در حال افزودن...</div><div class="cf-btn" style="color:#0c4a6e">شروع کن</div></div>
@@ -256,20 +252,16 @@ cursor:pointer;font-family:inherit;transition:.15s}
       <div class="cf-info"><div class="cf-title">کتاب فوکس ۲ (Focus 2)</div><div class="cf-sub" id="f2Sub">در حال افزودن...</div><div class="cf-btn" style="color:#164e63">شروع کن</div></div>
     </div>
     <div class="cat-row">
-      <div class="cat-card" style="background:linear-gradient(135deg,#ec4899,#be185d)" onclick="openCategory('youtube')">
-        <div><div class="cc-icon">🎬</div><div class="cc-title">لغات YouTube</div><div class="cc-sub" id="ytSub">80 لغت · 7 درس</div></div>
-        <div class="cc-btn">شروع کن</div>
-      </div>
       <div class="cat-card" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" onclick="startQuiz()">
-        <div><div class="cc-icon">🧠</div><div class="cc-title">آزمون</div><div class="cc-sub">تست دانش خود</div></div>
+        <div><div class="cc-icon">🧠</div><div class="cc-title">آزمون</div><div class="cc-sub">از همهٔ کتابهای فوکس</div></div>
         <div class="cc-btn">شروع کن</div>
       </div>
-    </div>
-    <div class="cat-row">
       <div class="cat-card" style="background:linear-gradient(135deg,#059669,#047857)" onclick="showBookmarks()">
         <div><div class="cc-icon">🔖</div><div class="cc-title">ذخیره شده</div><div class="cc-sub" id="bmSub">0 لغت</div></div>
         <div class="cc-btn">مشاهده</div>
       </div>
+    </div>
+    <div class="cat-row">
       <div class="cat-card" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)" onclick="showStats()">
         <div><div class="cc-icon">📊</div><div class="cc-title">آمار</div><div class="cc-sub">پیشرفت تو</div></div>
         <div class="cc-btn">مشاهده</div>
@@ -337,7 +329,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="focus5DetailPage"><div class="dp">
   <div class="dp-back"><button onclick="showPage('focus5WordListPage')">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="f5DpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="f5DpW"></div><div class="dp-pron" id="f5DpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f5Speak()">&#128266;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f5Speak()">&#128266;</button><button class="dp-spk" id="f5BmBtn" style="border-color:#f59e0b;background:#fef3c7;color:#f59e0b" onclick="f5ToggleBm()">&#128278;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="f5DpDa"></div></div>
@@ -376,7 +368,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="focus4DetailPage"><div class="dp">
   <div class="dp-back"><button onclick="showPage('focus4WordListPage')">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="f4DpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="f4DpW"></div><div class="dp-pron" id="f4DpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f4Speak()">&#128266;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f4Speak()">&#128266;</button><button class="dp-spk" id="f4BmBtn" style="border-color:#f59e0b;background:#fef3c7;color:#f59e0b" onclick="f4ToggleBm()">&#128278;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="f4DpDa"></div></div>
@@ -415,7 +407,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="focus3DetailPage"><div class="dp">
   <div class="dp-back"><button onclick="showPage('focus3WordListPage')">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="f3DpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="f3DpW"></div><div class="dp-pron" id="f3DpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f3Speak()">&#128266;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f3Speak()">&#128266;</button><button class="dp-spk" id="f3BmBtn" style="border-color:#f59e0b;background:#fef3c7;color:#f59e0b" onclick="f3ToggleBm()">&#128278;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="f3DpDa"></div></div>
@@ -463,7 +455,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="focus1DetailPage"><div class="dp">
   <div class="dp-back"><button onclick="showPage('focus1WordListPage')">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="f1DpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="f1DpW"></div><div class="dp-pron" id="f1DpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f1Speak()">&#128266;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f1Speak()">&#128266;</button><button class="dp-spk" id="f1BmBtn" style="border-color:#f59e0b;background:#fef3c7;color:#f59e0b" onclick="f1ToggleBm()">&#128278;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="f1DpDa"></div></div>
@@ -493,7 +485,7 @@ cursor:pointer;font-family:inherit;transition:.15s}
 <div class="page" id="focus2DetailPage"><div class="dp">
   <div class="dp-back"><button onclick="showPage('focus2WordListPage')">&#8592;</button><span style="font-size:.85em;color:var(--dim)" id="f2DpCnt"></span></div>
   <div class="dp-ws"><div style="font-size:.72em;color:var(--dim);margin-bottom:4px">انگلیسی</div><div class="dp-word" id="f2DpW"></div><div class="dp-pron" id="f2DpP"></div>
-    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f2Speak()">&#128266;</button></div>
+    <div class="dp-spk-row"><button class="dp-spk s2" onclick="f2Speak()">&#128266;</button><button class="dp-spk" id="f2BmBtn" style="border-color:#f59e0b;background:#fef3c7;color:#f59e0b" onclick="f2ToggleBm()">&#128278;</button></div>
   </div>
   <div class="dp-trans">
     <div class="dp-tbox dp-dari"><div class="dp-tbox-label">دری / فارسی</div><div id="f2DpDa"></div></div>
@@ -590,6 +582,31 @@ var YT_VIDEOS={"peppa1":{"title":"Peppa Pig Tales - Peppa's HUNT for the VIRAL S
 var PL=12,K="mat504v4",st,curCat="matura",curLesson=0;
 function ld(){try{st=JSON.parse(localStorage.getItem(K))}catch(e){st=null}if(!st)st={ok:{},bm:{},_wi:0};}
 function sv(){localStorage.setItem(K,JSON.stringify(st));}
+function buildFocusAllWords(){
+  var arr=[];
+  var books=[[1,FOCUS1_UNITS],[2,FOCUS2_UNITS],[3,FOCUS3_UNITS],[4,FOCUS4_UNITS],[5,FOCUS5_UNITS]];
+  books.forEach(function(bk){
+    var n=bk[0], units=bk[1];
+    units.forEach(function(u,ui){
+      u.words.forEach(function(w,wi){
+        arr.push({w:w.w,p:w.p,de:w.de,da:w.da,ss:w.ss,_key:"FB:"+n+":"+ui+":"+wi,_book:n});
+      });
+    });
+  });
+  return arr;
+}
+function openFocusWordByKey(key){
+  var parts=key.split(":");
+  var n=parseInt(parts[1],10), ui=parseInt(parts[2],10), wi=parseInt(parts[3],10);
+  var units = window["FOCUS"+n+"_UNITS"];
+  var u = units[ui];
+  window["f"+n+"CurUnit"]=ui;
+  window["f"+n+"CurFolderWords"]=u.words.slice();
+  window["f"+n+"CurFolderStart"]=0;
+  window["f"+n+"CurIdx"]=wi;
+  window["f"+n+"RenderDetail"]();
+  showPage("focus"+n+"DetailPage");
+}
 function speakSentence(txt){
   if('speechSynthesis' in window){
     var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=0.9;
@@ -608,7 +625,7 @@ function showPage(id){document.querySelectorAll(".page").forEach(function(p){p.c
 function matPool(){return DB.filter(function(w){return w.lv!=="YT";});}
 function ytPool(){return DB.filter(function(w){return w.lv==="YT";});}
 function getPool(){return curCat==="youtube"?ytPool():matPool();}
-function renderHome(){var done=Object.keys(st.ok).length,total=DB.length,pct=Math.round(done/total*100);document.getElementById("pcCircle").textContent=pct+"%";document.getElementById("pcDone").textContent=done+" لغت یاد گرفته‌ای";document.getElementById("pcFill").style.width=pct+"%";var mp=matPool(),yp=ytPool();var md=mp.filter(function(w){return st.ok[w.w];}).length;var yd=yp.filter(function(w){return st.ok[w.w];}).length;document.getElementById("matSub").textContent=mp.length+" لغت · "+md+" یاد گرفته";document.getElementById("ytSub").textContent=yp.length+" لغت · "+yd+" یاد گرفته";document.getElementById("bmSub").textContent=Object.keys(st.bm).length+" لغت";}
+function renderHome(){var all=buildFocusAllWords();var total=all.length;var fbKeys=Object.keys(st.ok).filter(function(k){return k.indexOf("FB:")===0;});var done=fbKeys.length;var pct=total?Math.round(done/total*100):0;document.getElementById("pcCircle").textContent=pct+"%";document.getElementById("pcDone").textContent=done+" لغت یاد گرفته‌ای";document.getElementById("pcFill").style.width=pct+"%";var bmEl=document.getElementById("bmSub");if(bmEl)bmEl.textContent=Object.keys(st.bm).filter(function(k){return k.indexOf("FB:")===0;}).length+" لغت";}
 function openCategory(cat){curCat=cat;
   if(cat==="youtube"){showYTVideos();return;}
   var pool=getPool(),nl=Math.ceil(pool.length/PL);var hdr=document.getElementById("llHdr");
@@ -796,10 +813,22 @@ function renderDetail(){
 function navW(d){st._wi=Math.max(0,Math.min(DB.length-1,st._wi+d));sv();renderDetail();window.scrollTo(0,0);}
 function backFromDetail(){openLesson(curLesson);}
 function toggleBm(){var w=DB[st._wi];if(st.bm[w.w])delete st.bm[w.w];else st.bm[w.w]=1;sv();renderDetail();}
-function doSearch(q){q=q.trim().toLowerCase();var el=document.getElementById("searchRes");if(!q){el.innerHTML="";return;}var r=DB.filter(function(w){return w.w.toLowerCase().indexOf(q)>=0||w.de.toLowerCase().indexOf(q)>=0||w.da.indexOf(q)>=0;}).slice(0,15);var h="";r.forEach(function(w){var gi=DB.indexOf(w);h+='<div class="wl-item" onclick="curLesson=Math.floor('+gi+'/PL);openWord('+gi+')"><div class="wl-icon" style="background:var(--blue-light);color:var(--pri)">🔍</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';});if(!r.length)h='<div style="text-align:center;padding:16px;color:var(--dim)">نتیجه‌ای نیست</div>';el.innerHTML=h;}
-function showBookmarks(){var bks=Object.keys(st.bm);var h='<h2 style="margin-bottom:16px">🔖 لغات ذخیره ('+bks.length+')</h2><div class="wl">';bks.forEach(function(bw){var idx=DB.findIndex(function(w){return w.w===bw;});if(idx>=0){var w=DB[idx];h+='<div class="wl-item" onclick="curLesson=Math.floor('+idx+'/PL);openWord('+idx+')"><div class="wl-icon" style="background:var(--gold2);color:var(--gold)">🔖</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+'</div></div></div>';}});if(!bks.length)h+='<div style="text-align:center;padding:24px;color:var(--dim)">هنوز لغتی ذخیره نشده</div>';h+='</div>';document.getElementById("extraBox").innerHTML=h;showPage("extraPage");}
-function showStats(){var total=DB.length,done=Object.keys(st.ok).length,bks=Object.keys(st.bm).length,pct=Math.round(done/total*100);var mp=matPool().filter(function(w){return st.ok[w.w];}).length;var yp=ytPool().filter(function(w){return st.ok[w.w];}).length;var h='<h2 style="text-align:center;margin-bottom:16px">📊 آمار</h2><div style="text-align:center;font-size:3em;font-weight:800;color:var(--pri)">'+pct+'%</div><div style="text-align:center;color:var(--dim);margin-bottom:20px">پیشرفت</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><div style="background:var(--blue-light);padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:var(--pri)">'+mp+'</div><div style="font-size:.7em;color:var(--dim)">Matura</div></div><div style="background:#f3e8ff;padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:#7c3aed">'+yp+'</div><div style="font-size:.7em;color:var(--dim)">YouTube</div></div><div style="background:var(--gold2);padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:var(--gold)">'+bks+'</div><div style="font-size:.7em;color:var(--dim)">ذخیره</div></div><div style="background:#fee2e2;padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:#dc2626">'+(total-done)+'</div><div style="font-size:.7em;color:var(--dim)">مانده</div></div></div><button style="display:block;margin:20px auto;padding:12px 24px;border-radius:12px;border:none;background:#fee2e2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit" onclick="if(confirm(\'Reset?\')){{localStorage.removeItem(\''+K+'\');location.reload();}}">🔄 بازنشانی</button>';document.getElementById("extraBox").innerHTML=h;showPage("extraPage");}
-function startQuiz(){var pool=DB.filter(function(w){return st.ok[w.w];});if(pool.length<4)pool=DB.slice(0,20);var ws=pool.sort(function(){return Math.random()-0.5;}).slice(0,10);var qi=0,sc=0;function sh(){if(qi>=ws.length){var h='<div class="quiz-box" style="text-align:center"><div style="font-size:2.5em;margin:16px">'+(sc>=8?"🌟🌟🌟":sc>=5?"👍":"💪")+'</div><div style="font-size:1.3em;font-weight:800;color:var(--pri)">'+sc+' / '+ws.length+'</div><button style="display:block;margin:16px auto;padding:14px 32px;border-radius:14px;border:none;background:var(--pri);color:#fff;font-size:1em;font-weight:700;cursor:pointer;font-family:inherit" onclick="showPage(\'homePage\');renderHome()">بازگشت</button></div>';document.getElementById("quizBox").innerHTML=h;return;}var w=ws[qi],opts=[w.da.split("/")[0].trim()];var ot=DB.filter(function(x){return x.w!==w.w;});while(opts.length<4){var r=ot[Math.floor(Math.random()*ot.length)];var rd=r.da.split("/")[0].trim();if(opts.indexOf(rd)===-1)opts.push(rd);}opts.sort(function(){return Math.random()-0.5;});var h='<div class="quiz-box"><div style="text-align:center;font-size:.8em;color:var(--dim)">'+(qi+1)+'/'+ws.length+'</div><div class="quiz-word">'+he(w.w)+'</div><div style="text-align:center;font-size:.85em;color:var(--dim);font-style:italic;direction:ltr;margin-bottom:12px">'+he(w.p)+'</div>';opts.forEach(function(o){h+='<button class="quiz-opt" data-a="'+he(o)+'" onclick="qA(this)">'+he(o)+'</button>';});h+='</div>';document.getElementById("quizBox").innerHTML=h;window._qc=w.da.split("/")[0].trim();}window.qA=function(el){var btns=document.querySelectorAll(".quiz-opt");btns.forEach(function(b){b.disabled=true;b.style.pointerEvents="none";if(b.getAttribute("data-a")===window._qc)b.classList.add("ok");});if(el.getAttribute("data-a")===window._qc){sc++;}else{el.classList.add("no");}setTimeout(function(){qi++;sh();},700);};showPage("quizPage");sh();}
+function doSearch(q){q=q.trim().toLowerCase();var el=document.getElementById("searchRes");if(!q){el.innerHTML="";return;}var all=buildFocusAllWords();var r=all.filter(function(w){return w.w.toLowerCase().indexOf(q)>=0||w.de.toLowerCase().indexOf(q)>=0||w.da.indexOf(q)>=0;}).slice(0,15);var h="";r.forEach(function(w){h+='<div class="wl-item" onclick="openFocusWordByKey(\''+w._key+'\')"><div class="wl-icon" style="background:var(--blue-light);color:var(--pri)">🔍</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+' · فوکس '+w._book+'</div></div></div>';});if(!r.length)h='<div style="text-align:center;padding:16px;color:var(--dim)">نتیجه‌ای نیست</div>';el.innerHTML=h;}
+function showBookmarks(){var bks=Object.keys(st.bm).filter(function(k){return k.indexOf("FB:")===0;});var all=buildFocusAllWords();var byKey={};all.forEach(function(w){byKey[w._key]=w;});var h='<h2 style="margin-bottom:16px">🔖 لغات ذخیره ('+bks.length+')</h2><div class="wl">';bks.forEach(function(k){var w=byKey[k];if(w){h+='<div class="wl-item" onclick="openFocusWordByKey(\''+k+'\')"><div class="wl-icon" style="background:var(--gold2);color:var(--gold)">🔖</div><div class="wl-info"><div class="wl-word">'+he(w.w)+'</div><div class="wl-trans">'+he(w.da)+' · فوکس '+w._book+'</div></div></div>';}});if(!bks.length)h+='<div style="text-align:center;padding:24px;color:var(--dim)">هنوز لغتی ذخیره نشده</div>';h+='</div>';document.getElementById("extraBox").innerHTML=h;showPage("extraPage");}
+function showStats(){
+  var all=buildFocusAllWords();var total=all.length;
+  var fbKeys=Object.keys(st.ok).filter(function(k){return k.indexOf("FB:")===0;});var done=fbKeys.length;
+  var bks=Object.keys(st.bm).filter(function(k){return k.indexOf("FB:")===0;}).length;
+  var pct=total?Math.round(done/total*100):0;
+  var perBook=[0,0,0,0,0,0];fbKeys.forEach(function(k){var n=parseInt(k.split(":")[1],10);if(n>=1&&n<=5)perBook[n]++;});
+  var totalPerBook=[0,0,0,0,0,0];all.forEach(function(w){totalPerBook[w._book]++;});
+  var h='<h2 style="text-align:center;margin-bottom:16px">📊 آمار</h2><div style="text-align:center;font-size:3em;font-weight:800;color:var(--pri)">'+pct+'%</div><div style="text-align:center;color:var(--dim);margin-bottom:20px">پیشرفت کلی ('+done+'/'+total+')</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+  for(var n=1;n<=5;n++){h+='<div style="background:var(--blue-light);padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:var(--pri)">'+perBook[n]+'/'+totalPerBook[n]+'</div><div style="font-size:.7em;color:var(--dim)">فوکس '+n+'</div></div>';}
+  h+='<div style="background:var(--gold2);padding:14px;border-radius:12px;text-align:center;min-width:70px"><div style="font-size:1.3em;font-weight:800;color:var(--gold)">'+bks+'</div><div style="font-size:.7em;color:var(--dim)">ذخیره</div></div></div>';
+  h+='<button style="display:block;margin:20px auto;padding:12px 24px;border-radius:12px;border:none;background:#fee2e2;color:#dc2626;font-weight:700;cursor:pointer;font-family:inherit" onclick="if(confirm(\'Reset?\')){localStorage.removeItem(\''+K+'\');location.reload();}">🔄 بازنشانی</button>';
+  document.getElementById("extraBox").innerHTML=h;showPage("extraPage");
+}
+function startQuiz(){var ALL_FB=buildFocusAllWords();var pool=ALL_FB.filter(function(w){return st.ok[w._key];});if(pool.length<4)pool=ALL_FB.slice(0,20);var ws=pool.sort(function(){return Math.random()-0.5;}).slice(0,10);var qi=0,sc=0;function sh(){if(qi>=ws.length){var h='<div class="quiz-box" style="text-align:center"><div style="font-size:2.5em;margin:16px">'+(sc>=8?"🌟🌟🌟":sc>=5?"👍":"💪")+'</div><div style="font-size:1.3em;font-weight:800;color:var(--pri)">'+sc+' / '+ws.length+'</div><button style="display:block;margin:16px auto;padding:14px 32px;border-radius:14px;border:none;background:var(--pri);color:#fff;font-size:1em;font-weight:700;cursor:pointer;font-family:inherit" onclick="showPage(\'homePage\');renderHome()">بازگشت</button></div>';document.getElementById("quizBox").innerHTML=h;return;}var w=ws[qi],opts=[w.da.split("/")[0].trim()];var ot=ALL_FB.filter(function(x){return x.w!==w.w;});while(opts.length<4){var r=ot[Math.floor(Math.random()*ot.length)];var rd=r.da.split("/")[0].trim();if(opts.indexOf(rd)===-1)opts.push(rd);}opts.sort(function(){return Math.random()-0.5;});var h='<div class="quiz-box"><div style="text-align:center;font-size:.8em;color:var(--dim)">'+(qi+1)+'/'+ws.length+'</div><div class="quiz-word">'+he(w.w)+'</div><div style="text-align:center;font-size:.85em;color:var(--dim);font-style:italic;direction:ltr;margin-bottom:12px">'+he(w.p)+'</div>';opts.forEach(function(o){h+='<button class="quiz-opt" data-a="'+he(o)+'" onclick="qA(this)">'+he(o)+'</button>';});h+='</div>';document.getElementById("quizBox").innerHTML=h;window._qc=w.da.split("/")[0].trim();}window.qA=function(el){var btns=document.querySelectorAll(".quiz-opt");btns.forEach(function(b){b.disabled=true;b.style.pointerEvents="none";if(b.getAttribute("data-a")===window._qc)b.classList.add("ok");});if(el.getAttribute("data-a")===window._qc){sc++;}else{el.classList.add("no");}setTimeout(function(){qi++;sh();},700);};showPage("quizPage");sh();}
 ld();
 document.getElementById("llBack").onclick=function(){showPage("homePage");};
 renderHome();
@@ -1033,7 +1062,7 @@ function openFocus2Detail(idx){
 function f2RenderDetail(){
   var w=f2CurFolderWords[f2CurIdx];
   document.getElementById("f2DpCnt").textContent=(f2CurIdx+1)+"/"+f2CurFolderWords.length;
-  document.getElementById("f2DpW").textContent=w.w;
+  document.getElementById("f2DpW").textContent=w.w;var f2Key="FB:2:"+f2CurUnit+":"+(f2CurFolderStart+f2CurIdx);st.ok[f2Key]=true;sv();var f2Btn=document.getElementById("f2BmBtn");if(f2Btn){if(st.bm[f2Key]){f2Btn.style.background="#059669";f2Btn.style.color="#fff";f2Btn.style.borderColor="#059669";}else{f2Btn.style.background="#fef3c7";f2Btn.style.color="#f59e0b";f2Btn.style.borderColor="#f59e0b";}}
   document.getElementById("f2DpP").textContent=w.p||"";
   document.getElementById("f2DpDa").textContent=w.da;
   document.getElementById("f2DpDe").textContent=w.de;
@@ -1059,6 +1088,12 @@ function f2Speak(){
     var u=new SpeechSynthesisUtterance(w.w);u.lang='en-US';
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }
+}
+function f2ToggleBm(){
+  var key="FB:2:"+f2CurUnit+":"+(f2CurFolderStart+f2CurIdx);
+  if(st.bm[key]){delete st.bm[key];}else{st.bm[key]=true;}
+  sv();
+  f2RenderDetail();
 }
 
 f2InitSub();
@@ -1155,7 +1190,7 @@ function openFocus1Detail(idx){
 function f1RenderDetail(){
   var w=f1CurFolderWords[f1CurIdx];
   document.getElementById("f1DpCnt").textContent=(f1CurIdx+1)+"/"+f1CurFolderWords.length;
-  document.getElementById("f1DpW").textContent=w.w;
+  document.getElementById("f1DpW").textContent=w.w;var f1Key="FB:1:"+f1CurUnit+":"+(f1CurFolderStart+f1CurIdx);st.ok[f1Key]=true;sv();var f1Btn=document.getElementById("f1BmBtn");if(f1Btn){if(st.bm[f1Key]){f1Btn.style.background="#059669";f1Btn.style.color="#fff";f1Btn.style.borderColor="#059669";}else{f1Btn.style.background="#fef3c7";f1Btn.style.color="#f59e0b";f1Btn.style.borderColor="#f59e0b";}}
   document.getElementById("f1DpP").textContent=w.p||"";
   document.getElementById("f1DpDa").textContent=w.da;
   document.getElementById("f1DpDe").textContent=w.de;
@@ -1181,6 +1216,12 @@ function f1Speak(){
     var u=new SpeechSynthesisUtterance(w.w);u.lang='en-US';
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }
+}
+function f1ToggleBm(){
+  var key="FB:1:"+f1CurUnit+":"+(f1CurFolderStart+f1CurIdx);
+  if(st.bm[key]){delete st.bm[key];}else{st.bm[key]=true;}
+  sv();
+  f1RenderDetail();
 }
 
 f1InitSub();
@@ -1277,7 +1318,7 @@ function openFocus3Detail(idx){
 function f3RenderDetail(){
   var w=f3CurFolderWords[f3CurIdx];
   document.getElementById("f3DpCnt").textContent=(f3CurIdx+1)+"/"+f3CurFolderWords.length;
-  document.getElementById("f3DpW").textContent=w.w;
+  document.getElementById("f3DpW").textContent=w.w;var f3Key="FB:3:"+f3CurUnit+":"+(f3CurFolderStart+f3CurIdx);st.ok[f3Key]=true;sv();var f3Btn=document.getElementById("f3BmBtn");if(f3Btn){if(st.bm[f3Key]){f3Btn.style.background="#059669";f3Btn.style.color="#fff";f3Btn.style.borderColor="#059669";}else{f3Btn.style.background="#fef3c7";f3Btn.style.color="#f59e0b";f3Btn.style.borderColor="#f59e0b";}}
   document.getElementById("f3DpP").textContent=w.p||"";
   document.getElementById("f3DpDa").textContent=w.da;
   document.getElementById("f3DpDe").textContent=w.de;
@@ -1303,6 +1344,12 @@ function f3Speak(){
     var u=new SpeechSynthesisUtterance(w.w);u.lang='en-US';
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }
+}
+function f3ToggleBm(){
+  var key="FB:3:"+f3CurUnit+":"+(f3CurFolderStart+f3CurIdx);
+  if(st.bm[key]){delete st.bm[key];}else{st.bm[key]=true;}
+  sv();
+  f3RenderDetail();
 }
 
 /* ===== FOCUS 3 AUDIO BROWSER ===== */
@@ -1399,7 +1446,7 @@ function openFocus4Detail(idx){
 function f4RenderDetail(){
   var w=f4CurFolderWords[f4CurIdx];
   document.getElementById("f4DpCnt").textContent=(f4CurIdx+1)+"/"+f4CurFolderWords.length;
-  document.getElementById("f4DpW").textContent=w.w;
+  document.getElementById("f4DpW").textContent=w.w;var f4Key="FB:4:"+f4CurUnit+":"+(f4CurFolderStart+f4CurIdx);st.ok[f4Key]=true;sv();var f4Btn=document.getElementById("f4BmBtn");if(f4Btn){if(st.bm[f4Key]){f4Btn.style.background="#059669";f4Btn.style.color="#fff";f4Btn.style.borderColor="#059669";}else{f4Btn.style.background="#fef3c7";f4Btn.style.color="#f59e0b";f4Btn.style.borderColor="#f59e0b";}}
   document.getElementById("f4DpP").textContent=w.p||"";
   document.getElementById("f4DpDa").textContent=w.da;
   document.getElementById("f4DpDe").textContent=w.de;
@@ -1425,6 +1472,12 @@ function f4Speak(){
     var u=new SpeechSynthesisUtterance(w.w);u.lang='en-US';
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }
+}
+function f4ToggleBm(){
+  var key="FB:4:"+f4CurUnit+":"+(f4CurFolderStart+f4CurIdx);
+  if(st.bm[key]){delete st.bm[key];}else{st.bm[key]=true;}
+  sv();
+  f4RenderDetail();
 }
 
 /* ===== FOCUS 4 AUDIO BROWSER ===== */
@@ -1521,7 +1574,7 @@ function openFocus5Detail(idx){
 function f5RenderDetail(){
   var w=f5CurFolderWords[f5CurIdx];
   document.getElementById("f5DpCnt").textContent=(f5CurIdx+1)+"/"+f5CurFolderWords.length;
-  document.getElementById("f5DpW").textContent=w.w;
+  document.getElementById("f5DpW").textContent=w.w;var f5Key="FB:5:"+f5CurUnit+":"+(f5CurFolderStart+f5CurIdx);st.ok[f5Key]=true;sv();var f5Btn=document.getElementById("f5BmBtn");if(f5Btn){if(st.bm[f5Key]){f5Btn.style.background="#059669";f5Btn.style.color="#fff";f5Btn.style.borderColor="#059669";}else{f5Btn.style.background="#fef3c7";f5Btn.style.color="#f59e0b";f5Btn.style.borderColor="#f59e0b";}}
   document.getElementById("f5DpP").textContent=w.p||"";
   document.getElementById("f5DpDa").textContent=w.da;
   document.getElementById("f5DpDe").textContent=w.de;
@@ -1547,6 +1600,12 @@ function f5Speak(){
     var u=new SpeechSynthesisUtterance(w.w);u.lang='en-US';
     speechSynthesis.cancel();speechSynthesis.speak(u);
   }
+}
+function f5ToggleBm(){
+  var key="FB:5:"+f5CurUnit+":"+(f5CurFolderStart+f5CurIdx);
+  if(st.bm[key]){delete st.bm[key];}else{st.bm[key]=true;}
+  sv();
+  f5RenderDetail();
 }
 
 /* ===== FOCUS 5 AUDIO BROWSER ===== */
